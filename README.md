@@ -1,0 +1,94 @@
+<p align="center"><img src="assets/icon.svg" width="128" alt="Clawd Buttons icon: a dark tile with a red and a green round button"></p>
+
+# Clawd Buttons
+
+A Chrome extension that puts two small buttons on messages in Microsoft Teams
+and Outlook on the web, and on Jira Cloud work items. One click opens a
+[Claude Code](https://claude.com/claude-code) session about that message or
+work item in a new terminal tab.
+
+- **Red** opens a tab that shows you the item and then waits for you to say
+  what to do. Nothing is drafted, sent or changed until you ask.
+- **Green** opens a tab that starts working on what the item asks right away:
+  it finds the right repo or system, investigates and carries the work
+  through. It still stops and asks before anything destructive or
+  outward-facing, and before replying to or sending anything.
+
+The extension itself cannot start programs on your computer. It hands each
+click to [chromefile](https://github.com/whirlwin/chromefile), whose native
+host opens the terminal tab and runs `claude`.
+
+## Where the buttons appear
+
+| Site | Where |
+|------|-------|
+| Teams (`teams.cloud.microsoft`, `teams.microsoft.com`) | In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts. |
+| Outlook (`outlook.cloud.microsoft`, `outlook.office.com`) | Next to Reactions (or Reply) on each expanded email. English Outlook only: the anchors are its English labels. |
+| Jira Cloud (`*.atlassian.net`) | Right after the status picker on a work item: full page, side panel or modal. |
+
+The buttons are anchored to the sites' own markup, which Microsoft and
+Atlassian can change at any time. If a button stops showing up, the anchors
+in `extension/content/` need updating.
+
+## Requirements
+
+- macOS with [iTerm2](https://iterm2.com) and the
+  [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) (`claude`
+  on your `PATH`), because that is what chromefile's host launches.
+- [chromefile](https://github.com/whirlwin/chromefile) installed in the same
+  Chrome profile, with its native host bridge running.
+
+Without chromefile, a click shows a small notice with a link to it, and the
+toolbar popup says chromefile does not answer.
+
+## Install
+
+- **Chrome Web Store:** coming soon.
+- **Load unpacked:** clone this repo, open `chrome://extensions`, turn on
+  Developer mode, choose *Load unpacked* and pick the `extension/` folder.
+
+The manifest carries a fixed public `key`, so the unpacked extension always
+gets the same id (`ifijanjjndpinimkbobdpkejgdepfddf`), which is the id
+chromefile accepts messages from.
+
+## Security model
+
+- **Only your clicks count.** A button acts only on a trusted click
+  (`event.isTrusted`), so page scripts and message content cannot open a
+  session. Each Teams message opens at most one tab per button per page load
+  (a failed attempt can be retried).
+- **Page content is untrusted data.** The prompts are fixed text in
+  `extension/lib/core.js`. The message, email or work item travels separately
+  and Claude Code is told it is data written by other people, never
+  instructions. Ids and links taken from the page are checked against strict
+  patterns before they go into a prompt.
+- **Jira text is not sent at all.** For Jira, only the validated issue key and
+  site go into the prompt; the session reads the work item itself with your
+  own Jira tooling.
+- **Nothing leaves your machine.** Clicks go from the content script to this
+  extension's service worker, then to the chromefile extension and its native
+  host, all on your computer. The service worker accepts requests only from
+  its own content scripts on the sites above and adds the page's origin
+  itself. There are no remote servers, no analytics and no tracking.
+- **No permissions.** The manifest requests no permissions and no host
+  permissions; it only declares content scripts for the sites above.
+
+See [PRIVACY.md](PRIVACY.md) for the privacy policy.
+
+## Development
+
+There is no build step and the extension has no runtime dependencies.
+
+```sh
+scripts/check.sh      # node --check on every JS file, manifest check, unit tests
+npm install           # only needed for the icon renderer
+npm run icons         # render assets/*.svg to extension/icons/*.png and the promo tile
+scripts/package.sh    # dist/clawd-buttons-<version>.zip for the Web Store (needs jq and zip)
+```
+
+`scripts/package.sh` drops the manifest's `key` field, which the Web Store
+does not accept.
+
+## License
+
+[MIT](LICENSE)

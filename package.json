@@ -1,0 +1,16 @@
+{
+  "name": "clawd-buttons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development scripts for the Clawd Buttons Chrome extension. The extension itself has no dependencies.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "scripts/check.sh",
+    "icons": "node scripts/icons.mjs",
+    "package": "scripts/package.sh"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
