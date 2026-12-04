@@ -49,7 +49,8 @@ toolbar popup says chromefile does not answer.
 
 The manifest carries a fixed public `key`, so the unpacked extension always
 gets the same id (`ifijanjjndpinimkbobdpkejgdepfddf`), which is the id
-chromefile accepts messages from.
+chromefile accepts messages from. A Chrome Web Store build gets its own id from
+the store, so it works only once chromefile accepts that id too.
 
 ## Security model
 

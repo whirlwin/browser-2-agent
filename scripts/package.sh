@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Builds dist/clawd-buttons-<version>.zip for the Chrome Web Store from
 # extension/. The store rejects a manifest with a "key" field, so it is
-# removed from the packaged copy (the store assigns the same id on publish).
+# removed from the packaged copy. The store then gives a new item its own id,
+# unless the first upload also carries the matching private key as key.pem at
+# the zip root; this script never adds it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
