@@ -139,7 +139,10 @@
 
   function scan() {
     for (const status of document.querySelectorAll(STATUS)) {
-      if (status.nextElementSibling?.getAttribute(MARK) === "button") continue;
+      // Look at every sibling, not just the next one: if anything else is
+      // inserted right after the status picker (another extension, or Jira
+      // itself), a next-sibling check adds a new pair on every mutation.
+      if (status.parentElement?.querySelector(`:scope > [${MARK}="button"]`)) continue;
       status.after(makeButton("wait"), makeButton("work"));
     }
   }

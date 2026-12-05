@@ -18,6 +18,8 @@ The extension itself cannot start programs on your computer. It hands each
 click to [chromefile](https://github.com/whirlwin/chromefile), whose native
 host opens the terminal tab and runs `claude`.
 
+<p align="center"><img src="assets/screenshot-1280x800.png" width="640" alt="The red and green buttons next to Reply in Outlook web"></p>
+
 ## Where the buttons appear
 
 | Site | Where |

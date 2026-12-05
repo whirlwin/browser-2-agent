@@ -23,3 +23,13 @@ function render(svgFile, width, outFile) {
 render("icon-small.svg", 16, "extension/icons/icon-16.png");
 for (const size of [32, 48, 128]) render("icon.svg", size, `extension/icons/icon-${size}.png`);
 render("promo.svg", 440, "assets/promo-440x280.png");
+
+// The 1280x800 Web Store screenshot, with the Outlook crop inlined (resvg
+// does not load relative image files by default).
+{
+  const png = readFileSync(join(assets, "outlook-buttons.png")).toString("base64");
+  const svg = readFileSync(join(assets, "screenshot.svg"), "utf8").replace("OUTLOOK_PNG", `data:image/png;base64,${png}`);
+  const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 1280 }, font: { loadSystemFonts: true, defaultFontFamily: "Helvetica" } });
+  writeFileSync(join(assets, "screenshot-1280x800.png"), resvg.render().asPng());
+  console.log("wrote assets/screenshot-1280x800.png");
+}
