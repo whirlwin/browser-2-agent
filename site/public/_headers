@@ -1,0 +1,17 @@
+# Workers static assets reads this file and does not serve it.
+# A header set by two matching rules is joined with a comma, so the rules
+# below never set the same header.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The demo video and its poster keep their names when they are replaced, so
+# they are cached for an hour, not for good. A new recording reaches everyone
+# within the hour, and repeat visits skip the download.
+/demo.mp4
+  Cache-Control: public, max-age=3600
+
+/demo-poster.png
+  Cache-Control: public, max-age=3600

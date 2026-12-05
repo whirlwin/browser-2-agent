@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Browser 2 Agent</title>
+    <meta name="description" content="A Chrome extension. One click on a Teams message, an Outlook or Gmail email, or a Jira work item opens a Claude Code session about it in a new terminal tab." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08100b" />
+    <link rel="canonical" href="https://browser2agent.whirlwin.io/" />
+
+    <!-- Link previews. og:image must be an absolute URL to a PNG or JPG, 1200x627. It is rendered from og/card.html. -->
+    <meta property="og:site_name" content="browser2agent.whirlwin.io" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Browser 2 Agent" />
+    <meta property="og:description" content="One click on a Teams message, an Outlook or Gmail email, or a Jira work item opens a Claude Code session about it in a new terminal tab." />
+    <meta property="og:url" content="https://browser2agent.whirlwin.io/" />
+    <meta property="og:image" content="https://browser2agent.whirlwin.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Browser 2 Agent: the red and green buttons, and the sites they work on: Teams, Outlook, Gmail and Jira" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="statusbar">
+      <a class="statusbar__logo" href="https://whirlwin.io/">
+        <img src="/images/whirlwin-lockup.png" alt="whirlwin.io" width="338" height="66" />
+      </a>
+      <a class="gh statusbar__gh" href="https://github.com/whirlwin/browser-2-agent">
+        <svg class="gh__mark" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 class="hero__title">
+        <img class="hero__icon" src="/favicon.svg" alt="" width="56" height="56" />
+        <span>Browser 2 Agent</span>
+      </h1>
+      <p class="hero__lead">
+        One click on a Teams message, an Outlook or Gmail email, or a Jira work item
+        opens a <a href="https://claude.com/claude-code">Claude Code</a> session about it in a new terminal tab.
+      </p>
+
+      <figure class="demo">
+        <div class="demo__frame">
+          <video id="demo" src="/demo.mp4" poster="/demo-poster.png" width="1280" height="800"
+            muted loop playsinline autoplay controls preload="metadata"
+            aria-label="Demo: clicking the red and green buttons next to a message opens Claude Code in a new terminal tab.">
+            Your browser cannot play this video. <a href="/demo.mp4">Download the demo</a>.
+          </video>
+          <script src="/video.js"></script>
+        </div>
+        <figcaption class="demo__caption">Staged demo: made-up messages, the real extension.</figcaption>
+      </figure>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="buttons-title">
+          <div class="card__chrome">
+            <span class="card__dot"></span><span class="card__dot"></span><span class="card__dot"></span>
+            <h2 class="card__title" id="buttons-title">Two buttons</h2>
+          </div>
+          <div class="card__body">
+            <dl class="buttons">
+              <div class="buttons__row">
+                <dt><span class="btn-dot btn-dot--red" aria-hidden="true"></span>Red</dt>
+                <dd>Opens a tab that shows you the item, then waits for you to say what to do.
+                  Nothing is drafted, sent or changed until you ask.</dd>
+              </div>
+              <div class="buttons__row">
+                <dt><span class="btn-dot btn-dot--green" aria-hidden="true"></span>Green</dt>
+                <dd>Opens a tab that starts working on what the item asks right away.
+                  It finds the right repo or system, investigates and carries the work through.
+                  It still stops and asks before anything destructive or outward-facing,
+                  and before replying to or sending anything.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="works-title">
+          <div class="card__chrome">
+            <span class="card__dot"></span><span class="card__dot"></span><span class="card__dot"></span>
+            <h2 class="card__title" id="works-title">Works with</h2>
+          </div>
+          <div class="card__body">
+            <ul class="sites">
+              <li>
+                <span class="badge" aria-hidden="true">Tm</span>
+                <div>
+                  <h3>Microsoft Teams</h3>
+                  <p>In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts.</p>
+                </div>
+              </li>
+              <li>
+                <span class="badge" aria-hidden="true">Ol</span>
+                <div>
+                  <h3>Outlook on the web</h3>
+                  <p>Next to Reactions (or Reply) on each expanded email. English Outlook only.</p>
+                </div>
+              </li>
+              <li>
+                <span class="badge" aria-hidden="true">Gm</span>
+                <div>
+                  <h3>Gmail</h3>
+                  <p>Before Add reaction (or Reply) on each expanded email. English Gmail only.</p>
+                </div>
+              </li>
+              <li>
+                <span class="badge" aria-hidden="true">Ji</span>
+                <div>
+                  <h3>Jira Cloud</h3>
+                  <p>Right after the status picker on a work item: full page, side panel or modal.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="needs-title">
+          <div class="card__chrome">
+            <span class="card__dot"></span><span class="card__dot"></span><span class="card__dot"></span>
+            <h2 class="card__title" id="needs-title">Requirements</h2>
+          </div>
+          <div class="card__body">
+            <ul class="list">
+              <li><a href="https://github.com/whirlwin/chromefile">chromefile</a> in the same Chrome profile, with its native host bridge running.
+                The extension cannot start programs itself. chromefile opens the terminal tab and runs <code>claude</code>.</li>
+              <li>macOS.</li>
+              <li><a href="https://iterm2.com">iTerm2</a>.</li>
+              <li><a href="https://claude.com/claude-code">Claude Code</a>, with <code>claude</code> on your <code>PATH</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="install-title">
+          <div class="card__chrome">
+            <span class="card__dot"></span><span class="card__dot"></span><span class="card__dot"></span>
+            <h2 class="card__title" id="install-title">Install</h2>
+          </div>
+          <div class="card__body">
+            <ul class="list">
+              <li><strong>Chrome Web Store:</strong> coming soon.</li>
+              <li><strong>Load unpacked:</strong> clone the repo, open <code>chrome://extensions</code>,
+                turn on Developer mode, choose Load unpacked and pick the <code>extension/</code> folder.</li>
+            </ul>
+            <div class="cmd__line">
+              <code class="cmd__text">git clone https://github.com/whirlwin/browser-2-agent</code>
+            </div>
+            <p class="repo">
+              <a class="gh" href="https://github.com/whirlwin/browser-2-agent">
+                <svg class="gh__mark" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                <span>whirlwin/browser-2-agent</span>
+              </a>
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <p>No permissions, no remote servers, no analytics. Clicks stay on your computer.
+          MIT licensed. Not affiliated with Anthropic, Microsoft, Google or Atlassian.</p>
+      </footer>
+    </main>
+  </body>
+</html>

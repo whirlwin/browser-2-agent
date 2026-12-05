@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- The link preview card, public/og.png. Not deployed: README.md says how to
+     render it. Serve site/, not site/public/, so the /public/ paths resolve. -->
+<html lang="en"><head><meta charset="utf-8"><title>og card</title>
+<style>
+@font-face{font-family:"JetBrains Mono";src:url(/public/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+html,body{margin:0}
+body{width:1200px;height:627px;box-sizing:border-box;padding:62px 80px 56px;overflow:hidden;font-family:"JetBrains Mono",monospace;color:#d7ead9;
+display:flex;flex-direction:column;justify-content:space-between;
+background:radial-gradient(900px 500px at 85% -10%,rgba(130,244,163,.08),transparent 60%),radial-gradient(700px 500px at -10% 45%,rgba(255,180,84,.06),transparent 60%),#08100b}
+h1{margin:0;font-size:68px;font-weight:700;line-height:1.1;letter-spacing:-.01em;display:flex;align-items:center;gap:28px}
+h1 img{width:96px;height:96px}
+.lead{margin:0;font-size:30px;line-height:1.45;max-width:1000px}
+.lead i{font-style:normal;color:#82f4a3}
+.row{display:flex;gap:18px;align-items:center}
+.b{display:flex;align-items:center;gap:12px;padding:12px 20px;font-size:24px;border:2px solid #2a4434;border-radius:8px;background:#0c1812;color:#8aa295}
+.d{width:26px;height:26px;border-radius:50%}
+.r{background:radial-gradient(circle at 38% 32%,#ff6b6f,#c92a2f 75%)}
+.g{background:radial-gradient(circle at 38% 32%,#5ad27a,#23893a 75%)}
+.url{margin:0 0 0 auto;font-size:24px;color:#82f4a3}
+</style></head><body>
+<h1><img src="/public/favicon.svg" alt="">Browser 2 Agent</h1>
+<p class="lead">One click on a message, email or work item opens a <i>Claude Code</i> session about it in a new terminal tab.</p>
+<div class="row">
+<span class="d r"></span><span class="d g"></span>
+<span class="b">Teams</span><span class="b">Outlook</span><span class="b">Gmail</span><span class="b">Jira</span>
+<p class="url">browser2agent.whirlwin.io</p>
+</div>
+</body></html>

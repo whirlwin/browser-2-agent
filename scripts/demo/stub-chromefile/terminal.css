@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(circle at 20% 15%, #3b4a6b 0%, #1d2333 55%, #12151f 100%);
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 22px;
+  font: 14px/1.42 ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+}
+.window {
+  width: 1180px; height: 690px; border-radius: 12px; overflow: hidden;
+  background: #1b1d23; color: #e6e6e6;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex; flex-direction: column;
+}
+.titlebar {
+  height: 34px; flex: none; position: relative; display: flex; align-items: center; justify-content: center;
+  background: #2a2d35; border-bottom: 1px solid #111;
+  font: 600 13px/1 system-ui, -apple-system, sans-serif; color: #c9ccd3;
+}
+.lights { position: absolute; left: 14px; display: flex; gap: 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lights .r { background: #ff5f57; } .lights .y { background: #febc2e; } .lights .g { background: #28c840; }
+.title { max-width: 760px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screen { flex: 1; padding: 14px 20px; overflow: hidden; white-space: pre-wrap; word-break: break-word; }
+.line { min-height: 1.5em; }
+.dim { color: #8b909c; }
+.ps { color: #7fd1a8; }
+.banner { display: inline-block; border: 1px solid #c77d5a; border-radius: 6px; padding: 4px 14px; margin: 4px 0 6px; }
+.banner b { color: #f0a07a; }
+.you { background: #2b2f38; border-left: 3px solid #8b909c; padding: 6px 10px; margin: 4px 0; color: #cfd3da; }
+.you .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dot { color: #e6e6e6; }
+.box { color: #e8e2c9; }
+.ok { color: #7fd1a8; }
+.wait { color: #f0c674; font-weight: 700; }
+.input { border: 1px solid #555a66; border-radius: 6px; padding: 4px 10px; margin-top: 6px; }
+.cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: #e6e6e6; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }

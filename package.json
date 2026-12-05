@@ -1,6 +1,6 @@
 {
   "name": "browser-2-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Development scripts for the Browser 2 Agent Chrome extension. The extension itself has no dependencies.",
   "license": "MIT",
@@ -8,9 +8,11 @@
     "test": "node --test test/*.test.js",
     "check": "scripts/check.sh",
     "icons": "node scripts/icons.mjs",
-    "package": "scripts/package.sh"
+    "package": "scripts/package.sh",
+    "demo": "node scripts/demo/record.mjs"
   },
   "devDependencies": {
-    "@resvg/resvg-js": "2.6.2"
+    "@resvg/resvg-js": "2.6.2",
+    "playwright": "1.65.2"
   }
 }

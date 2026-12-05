@@ -2,10 +2,12 @@
 
 # Browser 2 Agent
 
-A Chrome extension that puts two small buttons on messages in Microsoft Teams
-and Outlook on the web, and on Jira Cloud work items. One click opens a
+A Chrome extension that puts two small buttons on messages in Microsoft Teams,
+Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a
 [Claude Code](https://claude.com/claude-code) session about that message or
 work item in a new terminal tab.
+
+Site and demo video: <https://browser2agent.whirlwin.io>
 
 - **Red** opens a tab that shows you the item and then waits for you to say
   what to do. Nothing is drafted, sent or changed until you ask.
@@ -18,7 +20,7 @@ The extension itself cannot start programs on your computer. It hands each
 click to [chromefile](https://github.com/whirlwin/chromefile), whose native
 host opens the terminal tab and runs `claude`.
 
-<p align="center"><img src="assets/screenshot-1280x800.png" width="640" alt="The red and green buttons next to Reply in Outlook web"></p>
+<p align="center"><img src="assets/demo.gif" width="640" alt="Staged demo: the red button on a Gmail email opens Claude Code, which shows the email and waits; the green button on a Teams message starts the work"></p>
 
 ## Where the buttons appear
 
@@ -26,10 +28,11 @@ host opens the terminal tab and runs `claude`.
 |------|-------|
 | Teams (`teams.cloud.microsoft`, `teams.microsoft.com`) | In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts. |
 | Outlook (`outlook.cloud.microsoft`, `outlook.office.com`) | Next to Reactions (or Reply) on each expanded email. English Outlook only: the anchors are its English labels. |
+| Gmail (`mail.google.com`) | Before Add reaction (or Reply) on each expanded email. English Gmail only: the anchors are its English labels. |
 | Jira Cloud (`*.atlassian.net`) | Right after the status picker on a work item: full page, side panel or modal. |
 
-The buttons are anchored to the sites' own markup, which Microsoft and
-Atlassian can change at any time. If a button stops showing up, the anchors
+The buttons are anchored to the sites' own markup, which Microsoft, Google
+and Atlassian can change at any time. If a button stops showing up, the anchors
 in `extension/content/` need updating.
 
 ## Requirements

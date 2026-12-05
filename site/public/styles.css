@@ -1,0 +1,345 @@
+/* browser2agent.whirlwin.io. The tokens, overlays, status bar and card come
+   from whirlwin.io and themes.whirlwin.io, so the sites read as one family. */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg:        #08100b;
+  --bg-2:      #0c1812;
+  --bg-3:      #11221a;
+  --ink:       #d7ead9;
+  --ink-dim:   #8aa295;
+  /* Small print. Clears 4.5:1 on every background on the page. */
+  --ink-mute:  #7f968a;
+  --phosphor:  #82f4a3;
+  --phosphor-2:#3ad07a;
+  --amber:     #ffb454;
+  --rule:      #1c2c23;
+  --rule-hot:  #2a4434;
+  /* The extension's own button colors, from its icon. */
+  --red:       #e0464b;
+  --green:     #3fb35c;
+
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --maxw: 66ch;
+  --pad:  clamp(1rem, 4vw, 2.5rem);
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(130, 244, 163, 0.06), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(255, 180, 84, 0.04), transparent 60%),
+    var(--bg);
+}
+
+a {
+  color: var(--phosphor);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--phosphor-2);
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+a:hover { color: var(--bg); background: var(--phosphor); border-bottom-color: var(--phosphor); }
+
+a:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--phosphor); color: var(--bg); }
+
+code { font-family: var(--mono); font-size: 0.92em; color: var(--amber); }
+
+/* Overlays: scanlines, vignette, grain ------------------------------- */
+
+.scanlines, .vignette, .grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 100;
+}
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+.vignette {
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* A file rather than a data: URI, so the CSP needs no data:. */
+.grain {
+  opacity: 0.04;
+  background-image: url("/images/grain.svg");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scanlines { animation: shift 18s steps(60) infinite; }
+}
+@keyframes shift {
+  from { background-position: 0 0; }
+  to   { background-position: 0 60px; }
+}
+
+/* Status bar --------------------------------------------------------- */
+
+.statusbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.55rem var(--pad);
+  background: rgba(8, 16, 11, 0.88);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border-bottom: 1px solid var(--rule);
+}
+.statusbar__logo {
+  display: flex; align-items: center; flex: none;
+  border-bottom: none;
+}
+.statusbar__logo img {
+  display: block;
+  height: 22px; width: auto;
+  opacity: 0.9;
+}
+.statusbar__logo:hover { background: transparent; }
+.statusbar__logo:hover img {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(130, 244, 163, 0.45));
+}
+
+/* The GitHub link: the mark sits right beside the text. */
+.gh {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  border-bottom: none;
+}
+.gh span { border-bottom: 1px dotted var(--phosphor-2); }
+.gh:hover span { border-bottom-color: transparent; }
+.gh__mark { flex: none; display: block; }
+.statusbar__gh { padding: 0.2rem 0.4rem; font-size: 0.9rem; border-radius: var(--radius); }
+
+/* Layout ------------------------------------------------------------- */
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 3rem;
+}
+
+/* Hero --------------------------------------------------------------- */
+
+.hero__title {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6ch;
+  margin: 0 0 1.25rem;
+  font: 700 clamp(1.9rem, 6.2vw, 3.1rem)/1.15 var(--mono);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero__icon {
+  display: block;
+  width: 1.15em; height: 1.15em;
+  margin-right: 0.15em;
+}
+.hero__lead {
+  max-width: var(--maxw);
+  margin: 0 0 2.25rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* Demo video --------------------------------------------------------- */
+
+.demo { margin: 0 0 2.5rem; }
+.demo__frame {
+  line-height: 0;
+  background: #1e1e1e;
+  border: 1px solid var(--rule-hot);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.demo__frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: #1e1e1e;
+}
+.demo__caption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+}
+
+/* Card (the window idiom from whirlwin.io) --------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (min-width: 880px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card__chrome {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--rule);
+}
+.card__dot {
+  flex: none;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--rule-hot);
+}
+.card__dot:nth-child(1) { background: #6b3a3a; }
+.card__dot:nth-child(2) { background: #6b5a3a; }
+.card__dot:nth-child(3) { background: #3a6b48; }
+.card__title {
+  min-width: 0;
+  margin: 0 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--phosphor);
+}
+.card__body { padding: 1.1rem 1.15rem 1.25rem; font-size: 0.92rem; }
+
+/* The two buttons ---------------------------------------------------- */
+
+.buttons { margin: 0; }
+.buttons__row + .buttons__row { margin-top: 1.1rem; }
+.buttons dt {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-weight: 700;
+}
+.buttons dd { margin: 0.3rem 0 0 calc(18px + 0.6rem); color: var(--ink-dim); }
+.btn-dot {
+  flex: none;
+  width: 18px; height: 18px; border-radius: 50%;
+}
+.btn-dot--red   { background: radial-gradient(circle at 38% 32%, #ff6b6f, #c92a2f 75%); }
+.btn-dot--green { background: radial-gradient(circle at 38% 32%, #5ad27a, #23893a 75%); }
+
+/* Works with --------------------------------------------------------- */
+
+.sites { margin: 0; padding: 0; list-style: none; }
+.sites li { display: flex; gap: 0.8rem; align-items: flex-start; }
+.sites li + li { margin-top: 0.95rem; }
+.sites h3 { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.sites p { margin: 0.15rem 0 0; color: var(--ink-dim); }
+/* Plain text badges, not the vendors' logos. */
+.badge {
+  flex: none;
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--ink-dim);
+  background: var(--bg);
+  border: 1px solid var(--rule-hot);
+  border-radius: var(--radius);
+}
+
+/* Lists and commands ------------------------------------------------- */
+
+.list { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--ink-dim); }
+.list li + li { margin-top: 0.5rem; }
+.list li::marker { color: var(--phosphor-2); }
+.list strong { color: var(--ink); }
+
+.cmd__line {
+  display: flex; gap: 0.7rem;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--phosphor-2);
+  border-radius: var(--radius);
+}
+/* The prompt is drawn by CSS, so selecting the line copies only the command. */
+.cmd__line::before {
+  content: "$";
+  flex: none;
+  font-weight: 700;
+  color: var(--phosphor);
+}
+.cmd__text {
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.repo { margin: 0; }
+
+.foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+}
+.foot p { margin: 0; max-width: var(--maxw); }
+
+@media (max-width: 480px) {
+  .card__body { padding: 0.95rem 0.8rem 1.1rem; }
+  .buttons dd { margin-left: 0; }
+}
+
+/* 404 ---------------------------------------------------------------- */
+
+.lost__out {
+  max-width: 52rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lost__out .prompt { color: var(--phosphor); font-weight: 700; }
+
+.prose { max-width: var(--maxw); color: var(--ink-dim); }
+
+/* Entry: the title rises in once ------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise 0.6s ease forwards 0.05s;
+  }
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}

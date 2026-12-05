@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat (staged demo)</title>
+<!--
+  Staged stand-in for a Teams group chat, served at teams.cloud.microsoft by
+  scripts/demo/record.mjs. Generic look, made-up people and content. The
+  markup reproduces only what extension/content/teams.js anchors to: the
+  chat-header-<chat id> element, data-tid="chat-title", chat-pane-item /
+  chat-pane-message[data-mid] / message-author-name / content-<mid> / time,
+  and, on hover, a message-actions-container popover with id
+  "<mid>-popover-surface" holding the message-reactions-toolbar.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #242424; background: #ebebeb; }
+  .top { height: 48px; background: #e4e4ea; display: flex; align-items: center; padding: 0 14px; gap: 14px; }
+  .top .search { margin: 0 auto; width: 520px; height: 32px; border-radius: 6px; background: #fff; display: flex; align-items: center; padding: 0 12px; color: #616161; font-size: 13px; }
+  .top .me { width: 30px; height: 30px; border-radius: 50%; background: #7b5ea7; color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .main { display: flex; height: calc(100% - 48px); }
+  .rail { width: 68px; background: #e4e4ea; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 6px; }
+  .rail div { width: 56px; height: 52px; border-radius: 6px; display: grid; place-items: center; font-size: 10px; color: #424242; text-align: center; }
+  .rail div i { display: block; width: 20px; height: 20px; border: 2px solid #616161; border-radius: 6px; margin: 0 auto 3px; }
+  .rail div.on { background: #fff; color: #4f52b2; font-weight: 600; }
+  .rail div.on i { border-color: #4f52b2; }
+  .list { width: 300px; background: #f5f5f5; border-right: 1px solid #e0e0e0; padding: 12px 8px; }
+  .list h3 { margin: 4px 8px 12px; font-size: 18px; }
+  .row { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; }
+  .row.on { background: #fff; }
+  .row .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; flex: none; }
+  .row b { font-weight: 600; font-size: 14px; display: block; }
+  .row span { font-size: 12px; color: #616161; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; width: 210px; }
+  .chat { flex: 1; display: flex; flex-direction: column; background: #f5f5f5; }
+  .chat-head { height: 56px; background: #fff; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+  .chat-head .av { width: 32px; height: 32px; border-radius: 6px; background: #4f52b2; color: #fff; display: grid; place-items: center; font-weight: 600; }
+  [data-tid="chat-title"] { font-weight: 700; font-size: 16px; }
+  .tabs { color: #616161; font-size: 14px; margin-left: 12px; }
+  .tabs b { color: #242424; border-bottom: 2px solid #4f52b2; padding-bottom: 14px; }
+  .msgs { flex: 1; padding: 24px 72px 0 32px; display: flex; flex-direction: column; gap: 14px; }
+  [data-tid="chat-pane-item"] { display: flex; gap: 10px; position: relative; }
+  [data-tid="chat-pane-item"] .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; flex: none; margin-top: 2px; }
+  .bubble { background: #fff; border-radius: 6px; padding: 8px 14px 10px; max-width: 640px; box-shadow: 0 1px 2px rgba(0,0,0,.08); position: relative; }
+  .bubble.hover { background: #fafafa; }
+  .meta { font-size: 12px; color: #616161; margin-bottom: 2px; }
+  .meta [data-tid="message-author-name"] { font-weight: 600; color: #242424; margin-right: 8px; }
+  [data-tid="message-actions-container"] { position: absolute; top: -22px; right: 8px; z-index: 5; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.18), 0 0 1px rgba(0,0,0,.2); display: flex; align-items: center; padding: 2px; }
+  [data-tid="message-reactions-toolbar"] { display: flex; align-items: center; }
+  .rx { all: unset; width: 32px; height: 32px; border-radius: 4px; display: inline-grid; place-items: center; font-size: 18px; cursor: pointer; }
+  .rx:hover { background: #f0f0f0; }
+  .sep { width: 1px; height: 20px; background: #e0e0e0; margin: 0 4px; }
+  .compose { margin: 16px 32px 20px; height: 44px; background: #fff; border-radius: 6px; border-bottom: 2px solid #4f52b2; display: flex; align-items: center; padding: 0 14px; color: #707070; }
+  .scene-label { position: fixed; left: 20px; bottom: 20px; z-index: 10; background: #111418; color: #fff; border-radius: 999px; padding: 8px 16px; font: 600 15px/1 system-ui, -apple-system, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .scene-label small { font-weight: 400; opacity: .7; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div class="top"><div class="search">Search</div><div class="me">Y</div></div>
+  <div class="main">
+    <nav class="rail">
+      <div><i></i>Activity</div>
+      <div class="on"><i></i>Chat</div>
+      <div><i></i>Calendar</div>
+      <div><i></i>Files</div>
+    </nav>
+    <aside class="list">
+      <h3>Chat</h3>
+      <div class="row on"><div class="av" style="background:#4f52b2">BS</div><div><b>Billing squad</b><span>Sam: Could you add a CSV download...</span></div></div>
+      <div class="row"><div class="av" style="background:#c4314b">AK</div><div><b>Alex Kim</b><span>Sounds good, thanks!</span></div></div>
+      <div class="row"><div class="av" style="background:#0f7b6c">RJ</div><div><b>Robin Jones</b><span>See you at standup</span></div></div>
+    </aside>
+    <section class="chat">
+      <div class="chat-head" id="chat-header-19:a1b2c3d4e5f60718293a4b5c6d7e8f90@thread.v2">
+        <div class="av">BS</div><span data-tid="chat-title">Billing squad</span>
+        <span class="tabs"><b>Chat</b></span>
+      </div>
+      <div class="msgs">
+        <div data-tid="chat-pane-item">
+          <div class="av" style="background:#0f7b6c">RJ</div>
+          <div class="bubble" data-tid="chat-pane-message" data-mid="1764925200000">
+            <div class="meta"><span data-tid="message-author-name">Robin Jones</span><time datetime="2026-12-03T09:02:00.000Z">09:02</time></div>
+            <div id="content-1764925200000">Finance closes the month on Friday this time.</div>
+          </div>
+        </div>
+        <div data-tid="chat-pane-item">
+          <div class="av" style="background:#c4314b">AK</div>
+          <div class="bubble" data-tid="chat-pane-message" data-mid="1764925500000">
+            <div class="meta"><span data-tid="message-author-name">Alex Kim</span><time datetime="2026-12-03T09:07:00.000Z">09:07</time></div>
+            <div id="content-1764925500000">They still copy invoice totals into a spreadsheet by hand.</div>
+          </div>
+        </div>
+        <div data-tid="chat-pane-item">
+          <div class="av" style="background:#8764b8">SR</div>
+          <div class="bubble" data-tid="chat-pane-message" data-mid="1764926100000">
+            <div class="meta"><span data-tid="message-author-name">Sam Rivera</span><time datetime="2026-12-03T09:17:00.000Z">09:17</time></div>
+            <div id="content-1764926100000">Could you add a CSV download to the invoices page? Finance asked for it before Friday.</div>
+          </div>
+        </div>
+      </div>
+      <div class="compose">Type a message</div>
+    </section>
+  </div>
+  <div class="scene-label">Teams<small>staged page</small></div>
+<script>
+  // The hover bar: built when the pointer enters a message, inside the
+  // message itself so moving onto the bar keeps it open, removed on leave.
+  for (const item of document.querySelectorAll('[data-tid="chat-pane-item"]')) {
+    const bubble = item.querySelector('[data-tid="chat-pane-message"]');
+    const mid = bubble.getAttribute("data-mid");
+    bubble.addEventListener("mouseenter", () => {
+      if (bubble.querySelector('[data-tid="message-actions-container"]')) return;
+      bubble.classList.add("hover");
+      const pop = document.createElement("div");
+      pop.setAttribute("data-tid", "message-actions-container");
+      pop.id = `${mid}-popover-surface`;
+      const bar = document.createElement("div");
+      bar.setAttribute("data-tid", "message-reactions-toolbar");
+      for (const [name, glyph] of [["like", "\u{1F44D}"], ["heart", "\u{2764}\u{FE0F}"], ["laugh", "\u{1F606}"], ["surprised", "\u{1F62E}"]]) {
+        const b = document.createElement("button");
+        b.className = "rx";
+        b.setAttribute("data-tid", `message-actions-reaction-${name}`);
+        b.setAttribute("aria-label", name);
+        b.textContent = glyph;
+        bar.append(b);
+      }
+      const more = document.createElement("button");
+      more.className = "rx";
+      more.setAttribute("data-tid", "expanded-reactions-picker-entry");
+      more.setAttribute("aria-label", "More reactions");
+      more.textContent = "\u{263A}";
+      more.style.fontSize = "20px";
+      more.style.color = "#616161";
+      bar.append(more);
+      const sep = document.createElement("div");
+      sep.className = "sep";
+      const dots = document.createElement("button");
+      dots.className = "rx";
+      dots.setAttribute("aria-label", "More options");
+      dots.textContent = "\u{22EF}";
+      dots.style.color = "#616161";
+      pop.append(bar, sep, dots);
+      bubble.append(pop);
+    });
+    bubble.addEventListener("mouseleave", () => {
+      bubble.classList.remove("hover");
+      bubble.querySelector('[data-tid="message-actions-container"]')?.remove();
+    });
+  }
+</script>
+</body>
+</html>

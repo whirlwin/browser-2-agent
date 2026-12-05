@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "chromefile (demo stand-in)",
+  "version": "0.0.1",
+  "description": "Stand-in for chromefile used only to record the Browser 2 Agent demo. Answers claude.spawn and shows a staged terminal tab.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyiGn+2Y9SLyP1r7+N8fD2jJ5FJEuCLRzbjax6/KEFkPi5N1QbHWqMuNEJn3Vd83yNTw4T+5LkH+CD5nHZaxRQAetBQGnXmseU7kiikCqPQBP5ySDmw2fF6v+XTORVJdOdn6ji1weD2cdoCCabFTsvMLh5v+oPIx3Fd9pObFJDstc+Ox2SE5LS5AG2fjuBWkQAjbIYHnVFPu49wrb1lubI7DUcM5ztfadWMZd+YVSeI/irjRfAq3ksxzp9si9SEWeKHXBE7vt3aCqIylkIx800kmyuXP/XeYTw4Ftvvqdd23ZjdsK4aSRGG9DS6tCMk03E69mPZGaKVVxIzdSweCeSwIDAQAB",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"]
+}
