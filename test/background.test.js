@@ -63,9 +63,9 @@ test("rejects senders that are not its own content scripts, without relaying", a
 
 test("popup ping never sends a spawn", async () => {
   const { sent, send } = load(() => ({ reply: { ok: false, error: "unsupported message" } }));
-  const reply = await send({ type: "clawd.ping" }, { id: SELF, url: "chrome-extension://x/popup/popup.html" });
+  const reply = await send({ type: "browser2agent.ping" }, { id: SELF, url: "chrome-extension://x/popup/popup.html" });
   assert.equal(reply.ok, true);
-  assert.equal(sent[0].message.type, "clawd.ping");
+  assert.equal(sent[0].message.type, "browser2agent.ping");
   const missing = load(() => ({ lastError: "Could not establish connection. Receiving end does not exist." }));
-  assert.equal((await missing.send({ type: "clawd.ping" }, { id: SELF })).ok, false);
+  assert.equal((await missing.send({ type: "browser2agent.ping" }, { id: SELF })).ok, false);
 });

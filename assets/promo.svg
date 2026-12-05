@@ -26,7 +26,7 @@
     <circle cx="40" cy="84" r="21" fill="url(#red)"/>
     <circle cx="88" cy="84" r="21" fill="url(#green)"/>
   </g>
-  <text x="172" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F2F3F5">Clawd Buttons</text>
+  <text x="172" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F2F3F5">Browser 2 Agent</text>
   <text x="174" y="156" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#FF6B6F">Red: open it and wait.</text>
   <text x="174" y="178" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5AD27A">Green: start working on it.</text>
   <text x="174" y="208" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#A9ADB7">Teams, Outlook and Jira to Claude Code</text>

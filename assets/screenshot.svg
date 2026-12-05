@@ -9,7 +9,7 @@
     <circle cx="40" cy="84" r="21" fill="#D13438"/>
     <circle cx="88" cy="84" r="21" fill="#2E9E44"/>
   </g>
-  <text x="212" y="140" font-family="Helvetica" font-size="52" font-weight="bold" fill="#16181E">Clawd Buttons</text>
+  <text x="212" y="140" font-family="Helvetica" font-size="52" font-weight="bold" fill="#16181E">Browser 2 Agent</text>
   <text x="212" y="184" font-family="Helvetica" font-size="26" fill="#4A4F5C">One click from a Teams message, email or Jira work item to a Claude Code tab</text>
   <rect x="96" y="250" width="1088" height="230" rx="16" fill="#FFFFFF" stroke="#DADDE3"/>
   <text x="136" y="300" font-family="Helvetica" font-size="22" fill="#6B7080">Outlook web, next to Reply</text>

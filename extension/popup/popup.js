@@ -1,7 +1,7 @@
 // Shows whether chromefile answers, through the service worker's ping.
 const status = document.getElementById("status");
 
-chrome.runtime.sendMessage({ type: "clawd.ping" }).then(
+chrome.runtime.sendMessage({ type: "browser2agent.ping" }).then(
   (reply) => show(reply?.ok === true),
   () => show(false),
 );

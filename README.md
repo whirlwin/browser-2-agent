@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.svg" width="128" alt="Clawd Buttons icon: a dark tile with a red and a green round button"></p>
+<p align="center"><img src="assets/icon.svg" width="128" alt="Browser 2 Agent icon: a dark tile with a red and a green round button"></p>
 
-# Clawd Buttons
+# Browser 2 Agent
 
 A Chrome extension that puts two small buttons on messages in Microsoft Teams
 and Outlook on the web, and on Jira Cloud work items. One click opens a
@@ -86,7 +86,7 @@ There is no build step and the extension has no runtime dependencies.
 scripts/check.sh      # node --check on every JS file, manifest check, unit tests
 npm install           # only needed for the icon renderer
 npm run icons         # render assets/*.svg to extension/icons/*.png and the promo tile
-scripts/package.sh    # dist/clawd-buttons-<version>.zip for the Web Store (needs jq and zip)
+scripts/package.sh    # dist/browser-2-agent-<version>.zip for the Web Store (needs jq and zip)
 ```
 
 `scripts/package.sh` drops the manifest's `key` field, which the Web Store

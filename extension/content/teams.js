@@ -24,15 +24,15 @@
 // Anchors are Teams' data-tid attributes and ids, which Microsoft may rename.
 (() => {
   "use strict";
-  if (globalThis.__clawdButtonsTeams) return;
-  globalThis.__clawdButtonsTeams = true;
+  if (globalThis.__browser2AgentTeams) return;
+  globalThis.__browser2AgentTeams = true;
 
-  const core = globalThis.ClawdButtons;
-  const ui = globalThis.ClawdButtonsUI;
+  const core = globalThis.Browser2Agent;
+  const ui = globalThis.Browser2AgentUI;
 
   const POPOVER_ID = /^(\d+)-popover-surface$/;
   const MESSAGE_BODY_ID = /^message-body-(\d+)$/;
-  const BUTTON_ATTR = "data-clawd-buttons-mid";
+  const BUTTON_ATTR = "data-browser-2-agent-mid";
   const LABELS = {
     wait: "Open a Claude Code session about this message (it waits for you)",
     work: "Have Claude Code start working on what this message asks",
@@ -155,7 +155,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute(BUTTON_ATTR, mid);
-    button.setAttribute("data-clawd-buttons-mode", mode);
+    button.setAttribute("data-browser-2-agent-mode", mode);
     button.setAttribute("aria-label", label);
     button.title = label;
     // The presets' own classes, so it sizes and hovers like them.
@@ -172,7 +172,7 @@
       event.stopPropagation();
       const chatId = currentChatId();
       if (!chatId) {
-        console.warn("[clawd-buttons] no chat or channel id on screen");
+        console.warn("[browser-2-agent] no chat or channel id on screen");
         return;
       }
       const key = `${chatId}|${mid}|${mode}`;

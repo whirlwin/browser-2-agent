@@ -1,6 +1,6 @@
 # Privacy policy
 
-Clawd Buttons is a Chrome extension that adds a red and a green button to
+Browser 2 Agent is a Chrome extension that adds a red and a green button to
 messages in Microsoft Teams and Outlook on the web and to Jira Cloud work
 items. This policy describes what it does with your data.
 
@@ -26,13 +26,13 @@ On a click, the extension passes that content to the
 same browser, which passes it to chromefile's native host on the same
 computer. The host opens a Claude Code session in a terminal tab with it.
 
-Clawd Buttons itself sends nothing to any remote server. What happens inside
+Browser 2 Agent itself sends nothing to any remote server. What happens inside
 the Claude Code session you open is governed by Claude Code and your own
 settings for it, not by this extension.
 
 ## What it stores
 
-Nothing. Clawd Buttons keeps no data, cookies or settings. chromefile's
+Nothing. Browser 2 Agent keeps no data, cookies or settings. chromefile's
 native host may keep local session files on your computer for the sessions it
 opens; see chromefile's documentation.
 
@@ -52,4 +52,4 @@ content scripts only on Teams, Outlook on the web and Jira Cloud
 ## Contact
 
 Questions or concerns: open an issue at
-https://github.com/whirlwin/clawd-buttons/issues.
+https://github.com/whirlwin/browser-2-agent/issues.

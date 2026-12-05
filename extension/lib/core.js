@@ -306,5 +306,5 @@ ${JIRA_STEP2[mode]}`;
     relayResult,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
-  else root.ClawdButtons = api;
+  else root.Browser2Agent = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

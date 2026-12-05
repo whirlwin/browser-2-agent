@@ -1,8 +1,8 @@
 {
-  "name": "clawd-buttons",
+  "name": "browser-2-agent",
   "version": "0.1.0",
   "private": true,
-  "description": "Development scripts for the Clawd Buttons Chrome extension. The extension itself has no dependencies.",
+  "description": "Development scripts for the Browser 2 Agent Chrome extension. The extension itself has no dependencies.",
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.js",

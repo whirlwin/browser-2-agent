@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds dist/clawd-buttons-<version>.zip for the Chrome Web Store from
+# Builds dist/browser-2-agent-<version>.zip for the Chrome Web Store from
 # extension/. The store rejects a manifest with a "key" field, so it is
 # removed from the packaged copy. The store then gives a new item its own id,
 # unless the first upload also carries the matching private key as key.pem at
@@ -11,7 +11,7 @@ command -v jq >/dev/null || { echo "package.sh needs jq" >&2; exit 1; }
 command -v zip >/dev/null || { echo "package.sh needs zip" >&2; exit 1; }
 
 version=$(jq -r .version extension/manifest.json)
-out="$PWD/dist/clawd-buttons-$version.zip"
+out="$PWD/dist/browser-2-agent-$version.zip"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 

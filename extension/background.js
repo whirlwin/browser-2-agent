@@ -6,7 +6,7 @@
 // `origin`, taken here from the sender, never from the message.
 importScripts("lib/core.js");
 
-const { CHROMEFILE_ID, relayPayload, relayResult } = globalThis.ClawdButtons;
+const { CHROMEFILE_ID, relayPayload, relayResult } = globalThis.Browser2Agent;
 
 // Asks chromefile with `message`; calls back with chrome.runtime.lastError's
 // message (or "") and the reply.
@@ -23,8 +23,8 @@ function toChromefile(message, done) {
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // The popup's reachability check: a message type chromefile does not
   // support, so it can never open a tab. Any answer means chromefile is there.
-  if (msg?.type === "clawd.ping" && sender.id === chrome.runtime.id && !sender.tab) {
-    toChromefile({ type: "clawd.ping" }, (lastError, reply) => {
+  if (msg?.type === "browser2agent.ping" && sender.id === chrome.runtime.id && !sender.tab) {
+    toChromefile({ type: "browser2agent.ping" }, (lastError, reply) => {
       const missing = relayResult(lastError, reply ?? {}).error === "chromefile-missing";
       sendResponse({ ok: !missing });
     });

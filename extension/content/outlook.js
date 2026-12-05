@@ -16,14 +16,14 @@
 // "Reply"); a localized Outlook will not match them.
 (() => {
   "use strict";
-  if (globalThis.__clawdButtonsOutlook) return;
-  globalThis.__clawdButtonsOutlook = true;
+  if (globalThis.__browser2AgentOutlook) return;
+  globalThis.__browser2AgentOutlook = true;
 
-  const core = globalThis.ClawdButtons;
-  const ui = globalThis.ClawdButtonsUI;
+  const core = globalThis.Browser2Agent;
+  const ui = globalThis.Browser2AgentUI;
 
   const MESSAGE = 'div[aria-label="Email message"]';
-  const MARK = "data-clawd-buttons";
+  const MARK = "data-browser-2-agent";
   const LABELS = {
     wait: "Open a Claude Code session about this email (it waits for you)",
     work: "Have Claude Code start working on what this email asks",
@@ -32,7 +32,7 @@
   const ERROR_MS = 5000;
 
   ui.installStyles(`
-.clawd-buttons-mail {
+.browser-2-agent-mail {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -48,15 +48,15 @@
   cursor: pointer;
   flex: none;
 }
-.clawd-buttons-mail:hover { background: var(--colorSubtleBackgroundHover, rgba(0, 0, 0, 0.06)); }
-.clawd-buttons-mail:active { background: var(--colorSubtleBackgroundPressed, rgba(0, 0, 0, 0.1)); }
-.clawd-buttons-mail:focus-visible {
+.browser-2-agent-mail:hover { background: var(--colorSubtleBackgroundHover, rgba(0, 0, 0, 0.06)); }
+.browser-2-agent-mail:active { background: var(--colorSubtleBackgroundPressed, rgba(0, 0, 0, 0.1)); }
+.browser-2-agent-mail:focus-visible {
   outline: 2px solid var(--colorStrokeFocus2, #000);
   outline-offset: -2px;
 }
-.clawd-buttons-mail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-.clawd-buttons-mail[data-clawd-buttons-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
-.clawd-buttons-mail svg { display: block; pointer-events: none; }
+.browser-2-agent-mail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
+.browser-2-agent-mail[data-browser-2-agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
+.browser-2-agent-mail svg { display: block; pointer-events: none; }
 `);
 
   // Email data ----------------------------------------------------------------
@@ -94,9 +94,9 @@
     const label = LABELS[mode];
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "clawd-buttons-mail";
+    button.className = "browser-2-agent-mail";
     button.setAttribute(MARK, "button");
-    button.setAttribute("data-clawd-buttons-mode", mode);
+    button.setAttribute("data-browser-2-agent-mode", mode);
     button.setAttribute("aria-label", label);
     button.title = label;
     button.append(ui.icon(mode));
@@ -107,11 +107,11 @@
       busy = false;
       button.removeAttribute("aria-busy");
       button.title = title;
-      if (state) button.setAttribute("data-clawd-buttons-state", state);
+      if (state) button.setAttribute("data-browser-2-agent-state", state);
       clearTimeout(timer);
       timer = setTimeout(() => {
         button.title = label;
-        button.removeAttribute("data-clawd-buttons-state");
+        button.removeAttribute("data-browser-2-agent-state");
       }, ms);
     }
 
@@ -131,7 +131,7 @@
       }
       busy = true;
       clearTimeout(timer);
-      button.removeAttribute("data-clawd-buttons-state");
+      button.removeAttribute("data-browser-2-agent-state");
       button.setAttribute("aria-busy", "true");
       const reply = await ui.spawn({ prompt: core.outlookPrompt(mode, location.href), email: collectEmail(message) });
       if (reply.ok) settle("Opened in Claude Code", null, OK_MS);

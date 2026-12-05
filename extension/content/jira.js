@@ -22,11 +22,11 @@
 // Anchors are Jira's data-testid attributes, which Atlassian may rename.
 (() => {
   "use strict";
-  if (globalThis.__clawdButtonsJira) return;
-  globalThis.__clawdButtonsJira = true;
+  if (globalThis.__browser2AgentJira) return;
+  globalThis.__browser2AgentJira = true;
 
-  const core = globalThis.ClawdButtons;
-  const ui = globalThis.ClawdButtonsUI;
+  const core = globalThis.Browser2Agent;
+  const ui = globalThis.Browser2AgentUI;
 
   const SITE = core.jiraSite(location.origin);
   if (!SITE || location.pathname.startsWith("/wiki")) return;
@@ -34,7 +34,7 @@
   const STATUS = '[data-testid="issue.views.issue-base.foundation.status.status-field-wrapper"]';
   const KEY_ITEM = '[data-testid="issue.views.issue-base.foundation.breadcrumbs.current-issue.item"]';
   const SUMMARY = 'h1[data-testid="issue.views.issue-base.foundation.summary.heading"]';
-  const MARK = "data-clawd-buttons";
+  const MARK = "data-browser-2-agent";
   const LABELS = {
     wait: "Open a Claude Code session about this work item (it waits for you)",
     work: "Have Claude Code start working on this work item",
@@ -43,7 +43,7 @@
   const ERROR_MS = 5000;
 
   ui.installStyles(`
-.clawd-buttons-jira {
+.browser-2-agent-jira {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -59,12 +59,12 @@
   flex: none;
   align-self: center;
 }
-.clawd-buttons-jira:hover { background: var(--ds-background-neutral-hovered, rgba(9, 30, 66, 0.14)); }
-.clawd-buttons-jira:active { background: var(--ds-background-neutral-pressed, rgba(9, 30, 66, 0.3)); }
-.clawd-buttons-jira:focus-visible { outline: 2px solid var(--ds-border-focused, #388bff); outline-offset: 2px; }
-.clawd-buttons-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-.clawd-buttons-jira[data-clawd-buttons-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
-.clawd-buttons-jira svg { display: block; pointer-events: none; }
+.browser-2-agent-jira:hover { background: var(--ds-background-neutral-hovered, rgba(9, 30, 66, 0.14)); }
+.browser-2-agent-jira:active { background: var(--ds-background-neutral-pressed, rgba(9, 30, 66, 0.3)); }
+.browser-2-agent-jira:focus-visible { outline: 2px solid var(--ds-border-focused, #388bff); outline-offset: 2px; }
+.browser-2-agent-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
+.browser-2-agent-jira[data-browser-2-agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
+.browser-2-agent-jira svg { display: block; pointer-events: none; }
 `);
 
   // The nearest element matching `selector` in the closest ancestor of `node`
@@ -92,9 +92,9 @@
     const label = LABELS[mode];
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "clawd-buttons-jira";
+    button.className = "browser-2-agent-jira";
     button.setAttribute(MARK, "button");
-    button.setAttribute("data-clawd-buttons-mode", mode);
+    button.setAttribute("data-browser-2-agent-mode", mode);
     button.setAttribute("aria-label", label);
     button.title = label;
     button.append(ui.icon(mode));
@@ -105,11 +105,11 @@
       busy = false;
       button.removeAttribute("aria-busy");
       button.title = title;
-      if (state) button.setAttribute("data-clawd-buttons-state", state);
+      if (state) button.setAttribute("data-browser-2-agent-state", state);
       clearTimeout(timer);
       timer = setTimeout(() => {
         button.title = label;
-        button.removeAttribute("data-clawd-buttons-state");
+        button.removeAttribute("data-browser-2-agent-state");
       }, ms);
     }
 
@@ -127,7 +127,7 @@
       }
       busy = true;
       clearTimeout(timer);
-      button.removeAttribute("data-clawd-buttons-state");
+      button.removeAttribute("data-browser-2-agent-state");
       button.setAttribute("aria-busy", "true");
       const summary = nearest(button, SUMMARY)?.textContent || "";
       const reply = await ui.spawn({ prompt: core.jiraPrompt(key, mode, SITE), title: core.jiraTitle(key, summary, mode) });
