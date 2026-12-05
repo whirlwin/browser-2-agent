@@ -10,7 +10,8 @@ and [themes.whirlwin.io](https://themes.whirlwin.io).
 
 | Path | What it is |
 | --- | --- |
-| `wrangler.jsonc` | The Worker: static assets only, no code, no build step |
+| `wrangler.jsonc` | The Worker: static assets, no build step. Only `/demo.mp4` runs code |
+| `src/worker.js` | Answers byte-range requests for `/demo.mp4` with a 206, since static assets send the whole file and Safari then will not play it |
 | `public/index.html` | The page |
 | `public/styles.css` | All the styles |
 | `public/video.js` | The only script: stops the demo from autoplaying for people who prefer reduced motion |
