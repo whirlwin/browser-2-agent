@@ -1,8 +1,8 @@
 # Privacy policy
 
 Browser 2 Agent is a Chrome extension that adds a red and a green button to
-messages in Microsoft Teams and Outlook on the web and to Jira Cloud work
-items. This policy describes what it does with your data.
+messages in Microsoft Teams, Outlook on the web and Gmail, and to Jira Cloud
+work items. This policy describes what it does with your data.
 
 ## What it reads
 
@@ -14,6 +14,8 @@ only for the item you clicked:
   context.
 - **Outlook:** the subject, sender, recipients, date and body of the email you
   clicked, and the address of the Outlook page.
+- **Gmail:** the subject, sender, recipients, date and body of the email you
+  clicked, the thread's id and the account number in the Gmail page address.
 - **Jira:** the work item's key and summary, and the address of the Jira site.
 
 Before a click, the extension only looks at the page's structure to decide
@@ -46,8 +48,8 @@ opens; see chromefile's documentation.
 ## Permissions
 
 The extension requests no Chrome permissions and no host permissions. It runs
-content scripts only on Teams, Outlook on the web and Jira Cloud
-(`*.atlassian.net`) pages.
+content scripts only on Teams, Outlook on the web, Gmail (`mail.google.com`)
+and Jira Cloud (`*.atlassian.net`) pages.
 
 ## Contact
 

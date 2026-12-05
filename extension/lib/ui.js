@@ -1,7 +1,7 @@
 // DOM helpers shared by the content scripts: the button glyph, stylesheets,
 // the error toast, and sending a spawn request to the service worker.
-// No innerHTML anywhere (Outlook enforces Trusted Types, and page text must
-// never be parsed as markup).
+// No innerHTML anywhere (Outlook and Gmail enforce Trusted Types, and page
+// text must never be parsed as markup).
 (function (root) {
   "use strict";
   if (root.Browser2AgentUI) return;

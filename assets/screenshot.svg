@@ -18,5 +18,5 @@
   <text x="184" y="569" font-family="Helvetica" font-size="28" fill="#16181E">Red: opens a Claude Code tab that shows the item and waits for you</text>
   <circle cx="150" cy="630" r="16" fill="#2E9E44"/>
   <text x="184" y="639" font-family="Helvetica" font-size="28" fill="#16181E">Green: opens a tab that starts working on it right away</text>
-  <text x="96" y="730" font-family="Helvetica" font-size="22" fill="#6B7080">Works in Teams, Outlook and Jira Cloud. Needs chromefile on macOS with iTerm2 and Claude Code.</text>
+  <text x="96" y="730" font-family="Helvetica" font-size="22" fill="#6B7080">Works in Teams, Outlook, Gmail and Jira Cloud. Needs chromefile on macOS with iTerm2 and Claude Code.</text>
 </svg>
