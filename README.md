@@ -20,7 +20,7 @@ The extension itself cannot start programs on your computer. It hands each
 click to [chromefile](https://github.com/whirlwin/chromefile), whose native
 host opens the terminal tab and runs `claude`.
 
-<p align="center"><img src="assets/demo.gif" width="640" alt="Staged demo: the red button on a Gmail email opens Claude Code, which shows the email and waits; the green button on a Teams message starts the work"></p>
+<p align="center"><img src="assets/demo.gif" width="640" alt="Staged demo with made-up messages and a scripted terminal: the red button on a Gmail email opens a Claude Code tab that shows the email and waits; the green button on a Teams message starts the work"></p>
 
 ## Where the buttons appear
 
