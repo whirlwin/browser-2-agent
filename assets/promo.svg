@@ -8,14 +8,6 @@
       <stop offset="0" stop-color="#363B48"/>
       <stop offset="1" stop-color="#1B1E25"/>
     </linearGradient>
-    <radialGradient id="plan" cx="0.38" cy="0.32" r="0.75">
-      <stop offset="0" stop-color="#6BB5AB"/>
-      <stop offset="1" stop-color="#3A7A72"/>
-    </radialGradient>
-    <radialGradient id="auto" cx="0.38" cy="0.32" r="0.75">
-      <stop offset="0" stop-color="#FFD54F"/>
-      <stop offset="1" stop-color="#E0A800"/>
-    </radialGradient>
   </defs>
   <rect width="440" height="280" fill="url(#bg)"/>
   <!-- The icon (assets/icon.svg), on a slightly lighter tile so it stands out. -->
@@ -23,8 +15,8 @@
     <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tile)"/>
     <path d="M24 26 36 36 24 46" fill="none" stroke="#C9CED8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="44" y="41" width="20" height="6" rx="3" fill="#C9CED8"/>
-    <circle cx="40" cy="84" r="21" fill="url(#plan)"/><g transform="translate(17.60 61.60) scale(2.800)"><rect x="5.1" y="4.6" width="2" height="6.8" rx="0.6" fill="#FFFFFF"/><rect x="8.9" y="4.6" width="2" height="6.8" rx="0.6" fill="#FFFFFF"/></g>
-    <circle cx="88" cy="84" r="21" fill="url(#auto)"/><g transform="translate(65.60 61.60) scale(2.800)"><path d="M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z" fill="#1F2128"/></g>
+    <g transform="translate(17.60 61.60) scale(2.800)"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/></g>
+    <g transform="translate(65.60 61.60) scale(2.800)"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#FFC107" stroke="#FFC107" stroke-width="0.6" stroke-linejoin="round"/></g>
   </g>
   <text x="172" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F2F3F5">Browser 2 Agent</text>
   <text x="174" y="156" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#6BB5AB">Plan: open it and wait.</text>

@@ -193,7 +193,7 @@ p { font-size: 26px; margin: 0; color: #c3c8d4; }
 .dots svg { width: 72px; height: 72px; }
 </style></head><body><div>${body}</div></body></html>`;
 }
-const DOTS = `<div class="dots"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#48968C"/><rect x="5.1" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/><rect x="8.9" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#FFC107"/><path d="M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z" fill="#1F2128"/></svg></div>`;
+const DOTS = `<div class="dots"><svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/></svg><svg viewBox="0 0 16 16"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#FFC107" stroke="#FFC107" stroke-width="0.6" stroke-linejoin="round"/></svg></div>`;
 
 async function still(page, html, seconds, name) {
   await page.setContent(html);

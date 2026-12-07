@@ -33,8 +33,8 @@ p { margin: 10px 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 li { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
 .dot { flex: none; width: 14px; height: 14px; transform: translateY(2px); }
-.dot circle { fill: var(--wait); }
-.dot.work circle { fill: var(--work); }
+.dot.wait rect { fill: var(--wait); }
+.dot.work path { fill: var(--work); stroke: var(--work); }
 .status { color: var(--muted); }
 .status.ok { color: var(--ok); }
 .status.missing { color: var(--missing); }

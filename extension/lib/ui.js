@@ -10,10 +10,10 @@
   const NS = "http://www.w3.org/2000/svg";
   const COLORS = { wait: "#48968C", work: "#FFC107" };
 
-  // The extension's mark as a button glyph: a round button in Claude Code's
-  // permission-mode colour with the mode's symbol on it. wait is plan mode
-  // (teal, white pause bars); work is auto mode (amber, dark double triangle,
-  // since white on amber is unreadable). Drawn as shapes, not font glyphs.
+  // The extension's mark as a button glyph: a bare symbol in Claude Code's
+  // permission-mode colour, no background. wait is plan mode (teal pause
+  // bars); work is auto mode (amber double triangle). Drawn as shapes, not
+  // font glyphs.
   function shape(tag, attrs) {
     const el = document.createElementNS(NS, tag);
     for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
@@ -22,14 +22,14 @@
 
   function icon(mode, size = 18) {
     const svg = shape("svg", { viewBox: "0 0 16 16", width: String(size), height: String(size), "aria-hidden": "true", focusable: "false" });
-    const circle = shape("circle", { cx: "8", cy: "8", r: "7.5", fill: COLORS[mode] });
+    const color = COLORS[mode];
     const glyph = mode === "wait"
       ? [
-          shape("rect", { x: "5.1", y: "4.6", width: "2", height: "6.8", rx: "0.6", fill: "#FFFFFF" }),
-          shape("rect", { x: "8.9", y: "4.6", width: "2", height: "6.8", rx: "0.6", fill: "#FFFFFF" }),
+          shape("rect", { x: "3.5", y: "2.5", width: "3", height: "11", rx: "1", fill: color }),
+          shape("rect", { x: "9.5", y: "2.5", width: "3", height: "11", rx: "1", fill: color }),
         ]
-      : [shape("path", { d: "M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z", fill: "#1F2128" })];
-    svg.append(circle, ...glyph);
+      : [shape("path", { d: "M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z", fill: color, stroke: color, "stroke-width": "0.6", "stroke-linejoin": "round" })];
+    svg.append(...glyph);
     return svg;
   }
 

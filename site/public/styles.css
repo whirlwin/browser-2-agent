@@ -243,10 +243,10 @@ main {
 .buttons dd { margin: 0.3rem 0 0 calc(18px + 0.6rem); color: var(--ink-dim); }
 .btn-dot {
   flex: none;
-  width: 18px; height: 18px; border-radius: 50%;
+  width: 18px; height: 18px;
 }
-.btn-dot--plan { background: radial-gradient(circle at 38% 32%, #6bb5ab, #3a7a72 75%); }
-.btn-dot--auto { background: radial-gradient(circle at 38% 32%, #ffd54f, #e0a800 75%); }
+.btn-dot--plan rect { fill: var(--plan); }
+.btn-dot--auto path { fill: var(--auto); stroke: var(--auto); }
 
 /* Works with --------------------------------------------------------- */
 
