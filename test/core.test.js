@@ -27,6 +27,8 @@ test("teamsPrompt: plan waits, auto works, both keep the Message id line", () =>
   assert.match(work, /without waiting for me, start working/);
   assert.match(work, /stop and ask me first/);
   assert.match(work, /Do not reply in the chat/);
+  assert.match(work, /auto mode.*does not change any of these rules/);
+  assert.doesNotMatch(wait, /auto mode/);
 });
 
 test("teamsPrompt: notes chat and channel posts", () => {
@@ -147,6 +149,17 @@ test("senderOrigin trusts only this extension's content scripts on known sites",
   assert.equal(core.senderOrigin({ id: SELF, tab: { id: 1 } }, SELF), "", "no url at all");
   // Falls back to sender.url when the tab's url is withheld.
   assert.equal(core.senderOrigin({ id: SELF, tab: { id: 1 }, url: "https://outlook.office.com/mail/" }, SELF), "https://outlook.office.com");
+});
+
+test("relayPayload maps wait to plan and work to auto, and never passes other values", () => {
+  const sender = tabSender("https://mail.google.com/mail/u/0/");
+  const permissionMode = (extra) => core.relayPayload({ type: "claude.spawn", prompt: "p", ...extra }, sender, SELF).payload.permissionMode;
+  assert.equal(permissionMode({ mode: "wait" }), "plan");
+  assert.equal(permissionMode({ mode: "work" }), "auto");
+  for (const bad of [undefined, "plan", "auto", "bypassPermissions", "__proto__", "toString", 1, null, {}, ["work"]]) {
+    assert.equal(permissionMode({ mode: bad }), undefined);
+  }
+  assert.equal(permissionMode({ permissionMode: "bypassPermissions" }), undefined);
 });
 
 test("relayPayload forwards known fields only and adds the origin", () => {

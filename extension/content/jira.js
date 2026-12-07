@@ -130,7 +130,7 @@
       button.removeAttribute("data-browser-2-agent-state");
       button.setAttribute("aria-busy", "true");
       const summary = nearest(button, SUMMARY)?.textContent || "";
-      const reply = await ui.spawn({ prompt: core.jiraPrompt(key, mode, SITE), title: core.jiraTitle(key, summary, mode) });
+      const reply = await ui.spawn({ prompt: core.jiraPrompt(key, mode, SITE), title: core.jiraTitle(key, summary, mode), mode });
       if (reply.ok) settle(mode === "work" ? `Claude Code is starting on ${key}` : `Opened ${key} in Claude Code`, null, OK_MS);
       else settle(String(reply.error), "error", ERROR_MS);
     });

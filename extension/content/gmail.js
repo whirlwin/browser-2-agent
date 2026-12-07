@@ -168,7 +168,7 @@
       clearTimeout(timer);
       button.removeAttribute("data-browser-2-agent-state");
       button.setAttribute("aria-busy", "true");
-      const reply = await ui.spawn({ prompt: core.gmailPrompt(mode, threadLink(message)), email: collectEmail(message) });
+      const reply = await ui.spawn({ prompt: core.gmailPrompt(mode, threadLink(message)), email: collectEmail(message), mode });
       if (reply.ok) settle("Opened in Claude Code", null, OK_MS);
       else settle(String(reply.error), "error", ERROR_MS);
     });

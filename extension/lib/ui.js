@@ -129,12 +129,14 @@ button:focus-visible { outline: 2px solid #8ab4ff; }
     toast(`Browser 2 Agent: ${reply?.error || "no answer from the extension"}`);
   }
 
-  // Sends { type: "claude.spawn", prompt, email, title } to this extension's
-  // service worker, which relays it to chromefile. Resolves to { ok, error }.
-  async function spawn({ prompt, email, title }) {
+  // Sends { type: "claude.spawn", prompt, email, title, mode } to this
+  // extension's service worker, which relays it to chromefile. `mode` is the
+  // button's key ("wait" or "work"); the worker maps it to a permission mode.
+  // Resolves to { ok, error }.
+  async function spawn({ prompt, email, title, mode }) {
     let reply;
     try {
-      reply = await chrome.runtime.sendMessage({ type: "claude.spawn", prompt, email, title });
+      reply = await chrome.runtime.sendMessage({ type: "claude.spawn", prompt, email, title, mode });
     } catch (error) {
       reply = { ok: false, error: String(error?.message || error) };
     }

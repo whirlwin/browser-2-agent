@@ -147,7 +147,7 @@
     const { email, text } = collectMessage(mid);
     const link = core.TEAMS_CHANNEL_ID.test(chatId) ? channelLink(chatId, mid) : "";
     const title = core.teamsTitle({ chatName: chatName(), chatId, text, mode });
-    return ui.spawn({ prompt: core.teamsPrompt({ chatId, mid, link, mode }), email, title });
+    return ui.spawn({ prompt: core.teamsPrompt({ chatId, mid, link, mode }), email, title, mode });
   }
 
   function makeButton(mid, template, mode) {

@@ -20,10 +20,10 @@ the listing can be updated from the repo.
 ```
 Browser 2 Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
 
-Plan (⏸) opens a tab that shows you the item and then waits for you to say what to do.
-Auto (⏵⏵) opens a tab that starts working on what the item asks right away, and still stops to ask before anything destructive or outward-facing.
+Plan (⏸) opens the session in Claude Code's plan mode: it shows you the item and then waits for you to say what to do.
+Auto (⏵⏵) opens the session in Claude Code's auto mode: it starts working on what the item asks right away, without asking before each action Claude Code judges safe, and is told to stop and ask before anything destructive or outward-facing. Use plan for mail from people you do not know.
 
-Requirements: this extension does not start programs by itself. It hands each click to chromefile (https://github.com/whirlwin/chromefile), a separate open source Chrome extension with a native host that opens the terminal tab. Today that host supports macOS with iTerm2 and the Claude Code CLI. Without chromefile the buttons show a notice that points to it.
+Requirements: this extension does not start programs by itself. It hands each click to chromefile (https://github.com/whirlwin/chromefile), a separate open source Chrome extension with a native host that opens the terminal tab. Today that host supports macOS with iTerm2 and the Claude Code CLI; macOS asks once to let Google Chrome control iTerm2. The plan and auto modes need a chromefile version that supports them; an older one opens the default mode. Without chromefile the buttons show a notice that points to it.
 
 Privacy: the clicked item's text goes only to the chromefile extension on the same computer. Nothing is sent to any server by this extension, and it has no analytics.
 ```

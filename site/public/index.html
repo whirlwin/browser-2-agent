@@ -73,12 +73,12 @@
             <dl class="buttons">
               <div class="buttons__row">
                 <dt><svg class="btn-dot btn-dot--plan" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#48968c"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#48968c"/></svg>Plan (⏸)</dt>
-                <dd>Styled after Claude Code's plan mode. Opens a tab that shows you the item, then waits for you to say what to do.
+                <dd>Styled after Claude Code's plan mode. Opens the session in plan mode: it shows you the item, then waits for you to say what to do.
                   Nothing is drafted, sent or changed until you ask.</dd>
               </div>
               <div class="buttons__row">
                 <dt><svg class="btn-dot btn-dot--auto" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#ffc107" stroke="#ffc107" stroke-width="0.6" stroke-linejoin="round"/></svg>Auto (⏵⏵)</dt>
-                <dd>Styled after Claude Code's auto mode. Opens a tab that starts working on what the item asks right away.
+                <dd>Styled after Claude Code's auto mode. Opens the session in auto mode (actions Claude Code's classifier judges safe run without asking you) and starts working on what the item asks right away.
                   It finds the right repo or system, investigates and carries the work through.
                   It still stops and asks before anything destructive or outward-facing,
                   and before replying to or sending anything.</dd>
@@ -135,7 +135,9 @@
             <ul class="list">
               <li><a href="https://github.com/whirlwin/chromefile">chromefile</a> in the same Chrome profile, with its native host bridge running.
                 The extension cannot start programs itself. chromefile opens the terminal tab and runs <code>claude</code>.</li>
-              <li>macOS.</li>
+              <li>macOS. It asks once to let Google Chrome control iTerm2 (Automation permission): choose Allow.
+                The first click may show an error because the prompt outlasts the extension's timeout; the tab still opens after Allow.
+                To fix a Don't Allow, go to System Settings &gt; Privacy &amp; Security &gt; Automation &gt; Google Chrome &gt; iTerm2.</li>
               <li><a href="https://iterm2.com">iTerm2</a>.</li>
               <li><a href="https://claude.com/claude-code">Claude Code</a>, with <code>claude</code> on your <code>PATH</code>.</li>
             </ul>

@@ -9,14 +9,18 @@ work item in a new terminal tab.
 
 Site and demo video: <https://browser2agent.whirlwin.io>
 
-- **Plan (⏸)**, teal like Claude Code's plan mode, opens a tab that shows
-  you the item and then waits for you to say what to do. Nothing is drafted,
-  sent or changed until you ask.
-- **Auto (⏵⏵)**, amber like Claude Code's auto mode, opens a tab that starts
-  working on what the item asks right away: it finds the right repo or
-  system, investigates and carries the work through. It still stops and asks
-  before anything destructive or outward-facing, and before replying to or
-  sending anything.
+- **Plan (⏸)**, teal like Claude Code's plan mode, opens the session in
+  Claude Code's plan mode. It shows you the item and then waits for you to say
+  what to do. Nothing is drafted, sent or changed until you ask.
+- **Auto (⏵⏵)**, amber like Claude Code's auto mode, opens the session in
+  Claude Code's auto mode (actions Claude Code's classifier judges safe run
+  without asking you). It starts working on what the item asks right away: it
+  finds the right repo or system, investigates and carries the work through.
+  It still stops and asks before anything destructive or outward-facing, and
+  before replying to or sending anything.
+
+Both modes need a chromefile version that supports `permissionMode`. With an
+older chromefile the sessions open in Claude Code's default mode.
 
 The extension itself cannot start programs on your computer. It hands each
 click to [chromefile](https://github.com/whirlwin/chromefile), whose native
@@ -43,7 +47,16 @@ in `extension/content/` need updating.
   [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) (`claude`
   on your `PATH`), because that is what chromefile's host launches.
 - [chromefile](https://github.com/whirlwin/chromefile) installed in the same
-  Chrome profile, with its native host bridge running.
+  Chrome profile, with its native host bridge running. Its
+  [README](https://github.com/whirlwin/chromefile#readme) covers the
+  Accessibility permission macOS asks for at install time.
+- macOS Automation permission: opening the terminal needs Google Chrome to be
+  allowed to control iTerm2. The first click shows a one-time prompt, "Google
+  Chrome wants to control iTerm2"; choose Allow. The very first click may show
+  an error because the prompt outlasts the extension's timeout; the tab still
+  opens after you choose Allow. If you chose Don't Allow, change it under
+  System Settings > Privacy & Security > Automation > Google Chrome > iTerm2.
+  The extension itself needs no Chrome permissions.
 
 Without chromefile, a click shows a small notice with a link to it, and the
 toolbar popup says chromefile does not answer.
@@ -70,6 +83,11 @@ the store, so it works only once chromefile accepts that id too.
   and Claude Code is told it is data written by other people, never
   instructions. Ids and links taken from the page are checked against strict
   patterns before they go into a prompt.
+- **Auto means fewer prompts.** Auto sessions do not ask before each tool
+  use, and the item's text (untrusted, may carry prompt injection) is in that
+  session's context. The prompt still tells Claude to stop before anything
+  destructive or outward-facing, but that is an instruction, not a prompt you
+  click. Use Plan for mail from people you do not know.
 - **Jira text is not sent at all.** For Jira, only the validated issue key and
   site go into the prompt; the session reads the work item itself with your
   own Jira tooling.

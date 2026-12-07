@@ -39,6 +39,15 @@ function load(chromefile) {
 
 const contentScript = { id: SELF, tab: { id: 3, url: "https://teams.microsoft.com/v2/" }, url: "https://teams.microsoft.com/v2/" };
 
+test("maps the button mode to chromefile's permissionMode and drops anything else", async () => {
+  const { sent, send } = load(() => ({ reply: { ok: true } }));
+  await send({ type: "claude.spawn", prompt: "p", mode: "wait" }, contentScript);
+  await send({ type: "claude.spawn", prompt: "p", mode: "work" }, contentScript);
+  await send({ type: "claude.spawn", prompt: "p", mode: "bypassPermissions", permissionMode: "bypassPermissions" }, contentScript);
+  const modes = sent.map((s) => JSON.parse(JSON.stringify(s.message)).permissionMode);
+  assert.deepEqual(modes, ["plan", "auto", undefined]);
+});
+
 test("relays a spawn to chromefile with the sender's origin", async () => {
   const { sent, send } = load(() => ({ reply: { ok: true } }));
   const reply = await send({ type: "claude.spawn", prompt: "p", title: "t", origin: "https://spoofed.example" }, contentScript);
