@@ -1,8 +1,8 @@
 # Privacy policy
 
-Browser 2 Agent is a Chrome extension that adds a red and a green button to
-messages in Microsoft Teams, Outlook on the web and Gmail, and to Jira Cloud
-work items. This policy describes what it does with your data.
+Browser 2 Agent is a Chrome extension that adds a plan (⏸) and an auto
+(⏵⏵) button to messages in Microsoft Teams, Outlook on the web and Gmail, and
+to Jira Cloud work items. This policy describes what it does with your data.
 
 ## What it reads
 

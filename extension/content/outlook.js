@@ -1,4 +1,4 @@
-// Outlook web: a red and a green button next to Reactions (or Reply) on each
+// Outlook web: a plan (⏸) and an auto (⏵⏵) button next to Reactions (or Reply) on each
 // expanded email message. One trusted click asks chromefile (through this
 // extension's service worker) to open a Claude Code session about THAT email.
 //
@@ -25,8 +25,8 @@
   const MESSAGE = 'div[aria-label="Email message"]';
   const MARK = "data-browser-2-agent";
   const LABELS = {
-    wait: "Open a Claude Code session about this email (it waits for you)",
-    work: "Have Claude Code start working on what this email asks",
+    wait: "Plan (⏸): open a Claude Code session about this email (it waits for you)",
+    work: "Auto (⏵⏵): have Claude Code start working on what this email asks",
   };
   const OK_MS = 2000;
   const ERROR_MS = 5000;

@@ -193,7 +193,7 @@ p { font-size: 26px; margin: 0; color: #c3c8d4; }
 .dots svg { width: 72px; height: 72px; }
 </style></head><body><div>${body}</div></body></html>`;
 }
-const DOTS = `<div class="dots">${["#D13438", "#2E9E44"].map((c) => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="${c}"/><path d="M6.2 4.6 9.6 8 6.2 11.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("")}</div>`;
+const DOTS = `<div class="dots"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#48968C"/><rect x="5.1" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/><rect x="8.9" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#FFC107"/><path d="M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z" fill="#1F2128"/></svg></div>`;
 
 async function still(page, html, seconds, name) {
   await page.setContent(html);
@@ -223,7 +223,7 @@ await page.bringToFront();
 // 1. Title card.
 await still(page, cardHtml(`${DOTS}<h1>Browser 2 Agent</h1><p>One click on a message opens a Claude Code session about it.</p>`), 2.8, "title");
 
-// 2. Gmail: the red button.
+// 2. Gmail: the plan button.
 await page.goto(GMAIL_URL);
 await page.waitForSelector('[data-browser-2-agent-mode="wait"]');
 await installCursor(page, 760, 620);
@@ -231,9 +231,9 @@ await caption(page, "Gmail: two buttons appear on each email");
 let from = mark();
 await page.screenshot({ path: OUT_POSTER });
 await sleep(1500);
-const red = await centerOf(page, '[data-browser-2-agent-mode="wait"]');
-await glide(page, red, 1100);
-await caption(page, "Red: show me the email, then wait for me");
+const planBtn = await centerOf(page, '[data-browser-2-agent-mode="wait"]');
+await glide(page, planBtn, 1100);
+await caption(page, "Plan (⏸): show me the email, then wait for me");
 await sleep(900);
 let opened = context.waitForEvent("page");
 await click(page);
@@ -241,7 +241,7 @@ await sleep(500);
 segments.push({ page, from, to: mark() });
 const term1 = await terminalScene(opened, 6.2, "A new terminal tab: the email in a box, then Claude Code waits");
 
-// 3. Teams: hover a message, the green button.
+// 3. Teams: hover a message, the auto button.
 await page.bringToFront();
 await page.goto(TEAMS_URL);
 await installCursor(page, 900, 700);
@@ -251,9 +251,9 @@ await sleep(700);
 await glide(page, await centerOf(page, '[data-mid="1764926100000"] [id="content-1764926100000"]'), 1000);
 await page.waitForSelector('[data-browser-2-agent-mid="1764926100000"][data-browser-2-agent-mode="work"]');
 await sleep(700);
-const green = await centerOf(page, '[data-browser-2-agent-mid="1764926100000"][data-browser-2-agent-mode="work"]');
-await glide(page, green, 800);
-await caption(page, "Green: start working on what it asks");
+const autoBtn = await centerOf(page, '[data-browser-2-agent-mid="1764926100000"][data-browser-2-agent-mode="work"]');
+await glide(page, autoBtn, 800);
+await caption(page, "Auto (⏵⏵): start working on what it asks");
 await sleep(800);
 opened = context.waitForEvent("page");
 await click(page);

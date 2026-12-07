@@ -1,4 +1,4 @@
-// Jira Cloud: a red and a green button right after the status picker on a
+// Jira Cloud: a plan (⏸) and an auto (⏵⏵) button right after the status picker on a
 // work item (full page, or the board and backlog side panel and modal). One
 // trusted click asks chromefile (through this extension's service worker) to
 // open a Claude Code session about THAT work item.
@@ -36,8 +36,8 @@
   const SUMMARY = 'h1[data-testid="issue.views.issue-base.foundation.summary.heading"]';
   const MARK = "data-browser-2-agent";
   const LABELS = {
-    wait: "Open a Claude Code session about this work item (it waits for you)",
-    work: "Have Claude Code start working on this work item",
+    wait: "Plan (⏸): open a Claude Code session about this work item (it waits for you)",
+    work: "Auto (⏵⏵): have Claude Code start working on this work item",
   };
   const OK_MS = 2000;
   const ERROR_MS = 5000;

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.svg" width="128" alt="Browser 2 Agent icon: a dark tile with a red and a green round button"></p>
+<p align="center"><img src="assets/icon.svg" width="128" alt="Browser 2 Agent icon: a dark tile with a teal plan button and an amber auto button"></p>
 
 # Browser 2 Agent
 
@@ -9,18 +9,20 @@ work item in a new terminal tab.
 
 Site and demo video: <https://browser2agent.whirlwin.io>
 
-- **Red** opens a tab that shows you the item and then waits for you to say
-  what to do. Nothing is drafted, sent or changed until you ask.
-- **Green** opens a tab that starts working on what the item asks right away:
-  it finds the right repo or system, investigates and carries the work
-  through. It still stops and asks before anything destructive or
-  outward-facing, and before replying to or sending anything.
+- **Plan (⏸)**, teal like Claude Code's plan mode, opens a tab that shows
+  you the item and then waits for you to say what to do. Nothing is drafted,
+  sent or changed until you ask.
+- **Auto (⏵⏵)**, amber like Claude Code's auto mode, opens a tab that starts
+  working on what the item asks right away: it finds the right repo or
+  system, investigates and carries the work through. It still stops and asks
+  before anything destructive or outward-facing, and before replying to or
+  sending anything.
 
 The extension itself cannot start programs on your computer. It hands each
 click to [chromefile](https://github.com/whirlwin/chromefile), whose native
 host opens the terminal tab and runs `claude`.
 
-<p align="center"><img src="assets/demo.gif" width="640" alt="Staged demo with made-up messages and a scripted terminal: the red button on a Gmail email opens a Claude Code tab that shows the email and waits; the green button on a Teams message starts the work"></p>
+<p align="center"><img src="assets/demo.gif" width="640" alt="Staged demo with made-up messages and a scripted terminal: the plan button on a Gmail email opens a Claude Code tab that shows the email and waits; the auto button on a Teams message starts the work"></p>
 
 ## Where the buttons appear
 

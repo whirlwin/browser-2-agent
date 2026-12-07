@@ -25,8 +25,8 @@
   --rule:      #1c2c23;
   --rule-hot:  #2a4434;
   /* The extension's own button colors, from its icon. */
-  --red:       #e0464b;
-  --green:     #3fb35c;
+  --plan:      #48968c;
+  --auto:      #ffc107;
 
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -245,8 +245,8 @@ main {
   flex: none;
   width: 18px; height: 18px; border-radius: 50%;
 }
-.btn-dot--red   { background: radial-gradient(circle at 38% 32%, #ff6b6f, #c92a2f 75%); }
-.btn-dot--green { background: radial-gradient(circle at 38% 32%, #5ad27a, #23893a 75%); }
+.btn-dot--plan { background: radial-gradient(circle at 38% 32%, #6bb5ab, #3a7a72 75%); }
+.btn-dot--auto { background: radial-gradient(circle at 38% 32%, #ffd54f, #e0a800 75%); }
 
 /* Works with --------------------------------------------------------- */
 

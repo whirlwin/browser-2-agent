@@ -8,30 +8,28 @@
   const { CHROMEFILE_URL, CHROMEFILE_MISSING } = root.Browser2Agent;
 
   const NS = "http://www.w3.org/2000/svg";
-  const COLORS = { wait: "#D13438", work: "#2E9E44" };
+  const COLORS = { wait: "#48968C", work: "#FFC107" };
 
-  // The extension's mark as a button glyph: a round button in the mode's
-  // colour with a white terminal prompt ">" on it.
+  // The extension's mark as a button glyph: a round button in Claude Code's
+  // permission-mode colour with the mode's symbol on it. wait is plan mode
+  // (teal, white pause bars); work is auto mode (amber, dark double triangle,
+  // since white on amber is unreadable). Drawn as shapes, not font glyphs.
+  function shape(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+    return el;
+  }
+
   function icon(mode, size = 18) {
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 16 16");
-    svg.setAttribute("width", String(size));
-    svg.setAttribute("height", String(size));
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    const circle = document.createElementNS(NS, "circle");
-    circle.setAttribute("cx", "8");
-    circle.setAttribute("cy", "8");
-    circle.setAttribute("r", "7.5");
-    circle.setAttribute("fill", COLORS[mode]);
-    const chevron = document.createElementNS(NS, "path");
-    chevron.setAttribute("d", "M6.2 4.6 9.6 8 6.2 11.4");
-    chevron.setAttribute("fill", "none");
-    chevron.setAttribute("stroke", "#fff");
-    chevron.setAttribute("stroke-width", "1.9");
-    chevron.setAttribute("stroke-linecap", "round");
-    chevron.setAttribute("stroke-linejoin", "round");
-    svg.append(circle, chevron);
+    const svg = shape("svg", { viewBox: "0 0 16 16", width: String(size), height: String(size), "aria-hidden": "true", focusable: "false" });
+    const circle = shape("circle", { cx: "8", cy: "8", r: "7.5", fill: COLORS[mode] });
+    const glyph = mode === "wait"
+      ? [
+          shape("rect", { x: "5.1", y: "4.6", width: "2", height: "6.8", rx: "0.6", fill: "#FFFFFF" }),
+          shape("rect", { x: "8.9", y: "4.6", width: "2", height: "6.8", rx: "0.6", fill: "#FFFFFF" }),
+        ]
+      : [shape("path", { d: "M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z", fill: "#1F2128" })];
+    svg.append(circle, ...glyph);
     return svg;
   }
 

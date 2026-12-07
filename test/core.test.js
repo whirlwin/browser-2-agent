@@ -13,7 +13,7 @@ test("clip and shortTitle", () => {
   assert.ok(long.endsWith("…") && long.length <= 41, long);
 });
 
-test("teamsPrompt: red waits, green works, both keep the Message id line", () => {
+test("teamsPrompt: plan waits, auto works, both keep the Message id line", () => {
   const chatId = "19:abc@thread.v2";
   const wait = core.teamsPrompt({ chatId, mid: "123", mode: "wait" });
   const work = core.teamsPrompt({ chatId, mid: "123", mode: "work" });

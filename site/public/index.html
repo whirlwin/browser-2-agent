@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://browser2agent.whirlwin.io/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
-    <meta property="og:image:alt" content="Browser 2 Agent: the red and green buttons, and the sites they work on: Teams, Outlook, Gmail and Jira" />
+    <meta property="og:image:alt" content="Browser 2 Agent: the plan (⏸) and auto (⏵⏵) buttons, styled after Claude Code's plan mode and auto mode, and the sites they work on: Teams, Outlook, Gmail and Jira" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -55,7 +55,7 @@
         <div class="demo__frame">
           <video id="demo" src="/demo.mp4" poster="/demo-poster.png" width="1280" height="800"
             muted loop playsinline autoplay controls preload="metadata"
-            aria-label="Demo: clicking the red and green buttons next to a message opens Claude Code in a new terminal tab.">
+            aria-label="Demo: clicking the plan (⏸) and auto (⏵⏵) buttons next to a message opens Claude Code in a new terminal tab.">
             Your browser cannot play this video. <a href="/demo.mp4">Download the demo</a>.
           </video>
           <script src="/video.js"></script>
@@ -72,13 +72,13 @@
           <div class="card__body">
             <dl class="buttons">
               <div class="buttons__row">
-                <dt><span class="btn-dot btn-dot--red" aria-hidden="true"></span>Red</dt>
-                <dd>Opens a tab that shows you the item, then waits for you to say what to do.
+                <dt><svg class="btn-dot btn-dot--plan" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.1" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/><rect x="8.9" y="4.6" width="2" height="6.8" rx="0.6" fill="#fff"/></svg>Plan (⏸)</dt>
+                <dd>Styled after Claude Code's plan mode. Opens a tab that shows you the item, then waits for you to say what to do.
                   Nothing is drafted, sent or changed until you ask.</dd>
               </div>
               <div class="buttons__row">
-                <dt><span class="btn-dot btn-dot--green" aria-hidden="true"></span>Green</dt>
-                <dd>Opens a tab that starts working on what the item asks right away.
+                <dt><svg class="btn-dot btn-dot--auto" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.9 4.9v6.2L7.9 8z M8.1 4.9v6.2L12.1 8z" fill="#1f2128"/></svg>Auto (⏵⏵)</dt>
+                <dd>Styled after Claude Code's auto mode. Opens a tab that starts working on what the item asks right away.
                   It finds the right repo or system, investigates and carries the work through.
                   It still stops and asks before anything destructive or outward-facing,
                   and before replying to or sending anything.</dd>

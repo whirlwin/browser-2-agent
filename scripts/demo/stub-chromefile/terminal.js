@@ -13,7 +13,7 @@
 
   const { prompt, email, title, origin } = spawn;
   if (title) document.getElementById("title").textContent = `claude: ${title}`;
-  const work = /green button/.test(prompt);
+  const work = /auto button/.test(prompt);
   const teams = /teams/.test(origin);
 
   // The same wrapping chromefile's host does before it starts `claude`.

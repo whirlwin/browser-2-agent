@@ -6,7 +6,7 @@ the listing can be updated from the repo.
 ## Store listing
 
 - **Name:** Browser 2 Agent
-- **Summary (132 characters max):** Red and green buttons on Teams, Outlook, Gmail and Jira that open a Claude Code tab about the item. Needs chromefile.
+- **Summary (132 characters max):** Plan (⏸) and auto (⏵⏵) buttons on Teams, Outlook, Gmail and Jira that open a Claude Code tab about the item. Needs chromefile.
 - **Category:** Developer Tools
 - **Language:** English
 - **Icon:** `extension/icons/icon-128.png`
@@ -20,8 +20,8 @@ the listing can be updated from the repo.
 ```
 Browser 2 Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
 
-Red opens a tab that shows you the item and then waits for you to say what to do.
-Green opens a tab that starts working on what the item asks right away, and still stops to ask before anything destructive or outward-facing.
+Plan (⏸) opens a tab that shows you the item and then waits for you to say what to do.
+Auto (⏵⏵) opens a tab that starts working on what the item asks right away, and still stops to ask before anything destructive or outward-facing.
 
 Requirements: this extension does not start programs by itself. It hands each click to chromefile (https://github.com/whirlwin/chromefile), a separate open source Chrome extension with a native host that opens the terminal tab. Today that host supports macOS with iTerm2 and the Claude Code CLI. Without chromefile the buttons show a notice that points to it.
 

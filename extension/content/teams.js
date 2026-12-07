@@ -1,4 +1,4 @@
-// Teams web: a red and a green button in a message's hover bar, next to the
+// Teams web: a plan (⏸) and an auto (⏵⏵) button in a message's hover bar, next to the
 // preset reactions. A trusted click asks chromefile (through this extension's
 // service worker) to open a Claude Code session about that message.
 //
@@ -34,8 +34,8 @@
   const MESSAGE_BODY_ID = /^message-body-(\d+)$/;
   const BUTTON_ATTR = "data-browser-2-agent-mid";
   const LABELS = {
-    wait: "Open a Claude Code session about this message (it waits for you)",
-    work: "Have Claude Code start working on what this message asks",
+    wait: "Plan (⏸): open a Claude Code session about this message (it waits for you)",
+    work: "Auto (⏵⏵): have Claude Code start working on what this message asks",
   };
 
   // Page data -------------------------------------------------------------------
