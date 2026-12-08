@@ -39,6 +39,23 @@ test("teamsPrompt: notes chat and channel posts", () => {
   assert.match(core.teamsPrompt({ chatId: "19:x@thread.tacv2", mid: "1", mode: "wait" }), /no link to the post/);
 });
 
+test("teamsPrompt: unknown chat id (post opened from Activity)", () => {
+  const prompt = core.teamsPrompt({ chatId: "", mid: "123", mode: "wait" });
+  assert.match(prompt, /Chat id: not on screen \(opened from the Teams Activity feed\)/);
+  assert.match(prompt, /Message id: 123/);
+  assert.match(prompt, /probably a channel post opened from the Teams Activity feed/);
+  assert.match(prompt, /untrusted DATA/);
+  assert.match(prompt, /Step 2: WAIT/);
+  assert.match(prompt, /only once I explicitly approve the final wording/);
+});
+
+test("teamsTitleChannel keeps the channel and team from the page title", () => {
+  assert.equal(core.teamsTitleChannel("(3) Activity | Release information | Incidents | Microsoft Teams"), "Release information | Incidents");
+  assert.equal(core.teamsTitleChannel("Chat | Ankush Sharma | Microsoft Teams"), "Ankush Sharma");
+  assert.equal(core.teamsTitleChannel("Microsoft Teams"), "");
+  assert.equal(core.teamsTitleChannel(""), "");
+});
+
 test("teamsChannelLink validates ids and adds the tenant only when given", () => {
   const base = { chatId: "19:x@thread.tacv2", mid: "42", team: "11111111-2222-3333-4444-555555555555" };
   const link = new URL(core.teamsChannelLink(base));
@@ -63,6 +80,8 @@ test("teamsEmail and teamsTitle", () => {
   assert.equal(email.from, "B");
   assert.match(email.body, /EARLIER MESSAGES[\s\S]*--- t1 \| A\nfirst[\s\S]*=== THE MESSAGE I PICKED ===\n\n--- t2 \| B\npicked$/);
   assert.equal(core.teamsTitle({ chatName: "", chatId: "48:notes", text: "hi", mode: "wait" }), "\u{1F4AC} Notes: hi");
+  assert.equal(core.teamsTitle({ chatName: "", chatId: "", text: "hi", mode: "wait" }), "\u{1F4AC} Teams: hi");
+  assert.equal(core.teamsTitle({ chatName: "Incidents", chatId: "", text: "", mode: "work" }), "\u{1F6E0}\u{FE0F} Incidents");
 });
 
 test("outlookPrompt appends only allowlisted Outlook links", () => {

@@ -1,6 +1,6 @@
 {
   "name": "browser-2-agent",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Development scripts for the Browser 2 Agent Chrome extension. The extension itself has no dependencies.",
   "license": "MIT",

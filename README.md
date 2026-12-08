@@ -32,7 +32,7 @@ host opens the terminal tab and runs `claude`.
 
 | Site | Where |
 |------|-------|
-| Teams (`teams.cloud.microsoft`, `teams.microsoft.com`) | In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts. |
+| Teams (`teams.cloud.microsoft`, `teams.microsoft.com`) | In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts, including posts opened from the Activity feed (their channel id is not on the page, so the session is told to locate the post itself). |
 | Outlook (`outlook.cloud.microsoft`, `outlook.office.com`) | Next to Reactions (or Reply) on each expanded email. English Outlook only: the anchors are its English labels. |
 | Gmail (`mail.google.com`) | Before Add reaction (or Reply) on each expanded email. English Gmail only: the anchors are its English labels. |
 | Jira Cloud (`*.atlassian.net`) | Right after the status picker on a work item: full page, side panel or modal. |

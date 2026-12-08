@@ -40,21 +40,30 @@
 
   // Page data -------------------------------------------------------------------
 
+  // Teams keeps the previous view's DOM around hidden, so only elements that
+  // are rendered may name the current chat or channel.
+  function isShown(el) {
+    return typeof el.checkVisibility === "function" ? el.checkVisibility() : el.getClientRects().length > 0;
+  }
+
   // A chat shows a chat-header-<id> element. A channel (list or post view)
   // has none; there the compose box's send button carries the channel id.
+  // "" when no visible element carries an id (a channel post opened from the
+  // Activity feed).
   function currentChatId() {
-    const header = document.querySelector('[id^="chat-header-"]');
+    const header = [...document.querySelectorAll('[id^="chat-header-"]')].find(isShown);
     if (header) {
       const id = header.id.slice("chat-header-".length);
       return core.TEAMS_CHAT_ID.test(id) ? id : "";
     }
-    const send = document.querySelector('[data-tid="sendMessageCommands-send"][data-track-thread-id]');
+    const send = [...document.querySelectorAll('[data-tid="sendMessageCommands-send"][data-track-thread-id]')].find(isShown);
     const id = send?.getAttribute("data-track-thread-id") || "";
     if (core.TEAMS_CHANNEL_ID.test(id)) return id;
     // A channel's post list has no compose box until "Start a post" is
     // clicked; other channel controls, such as the header's Meet button,
     // carry the id.
     for (const el of document.querySelectorAll("[data-track-thread-id]")) {
+      if (!isShown(el)) continue;
       const other = el.getAttribute("data-track-thread-id") || "";
       if (core.TEAMS_CHANNEL_ID.test(other)) return other;
     }
@@ -82,7 +91,10 @@
     const topic = document.querySelector('[data-tid="chat-title"] #custom-chat-topic-renderer')
       || document.querySelector('[data-tid="chat-title"]')
       || document.querySelector('[data-tid="channelTitle-text"]');
-    return (topic?.textContent || "").replace(/\s+/g, " ").trim();
+    const name = topic && isShown(topic) ? (topic.textContent || "").replace(/\s+/g, " ").trim() : "";
+    // A channel post opened from Activity has no title element; the page
+    // title names the channel and team.
+    return name || core.teamsTitleChannel(document.title);
   }
 
   // Author of `item`, walking back over grouped follow-ups that omit the name.
@@ -170,11 +182,9 @@
       if (!event.isTrusted) return;
       event.preventDefault();
       event.stopPropagation();
+      // "" is allowed: a post opened from Activity has no id on screen, and
+      // the prompt tells the session to locate it.
       const chatId = currentChatId();
-      if (!chatId) {
-        console.warn("[browser-2-agent] no chat or channel id on screen");
-        return;
-      }
       const key = `${chatId}|${mid}|${mode}`;
       if (fired.has(key)) return;
       fired.add(key);
