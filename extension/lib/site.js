@@ -12,12 +12,15 @@
 //     debounceMs: 50,        // required: delay between a DOM change and the rescan
 //     swallow: [...],        // optional events kept from the page, default SWALLOW
 //     keyAttr: "...",        // optional attribute holding slot.key, default data-browser-2-agent-key
+//     shadow: true,          // optional, see below
 //     slots() -> [{
 //       parent,              // element the buttons go in
 //       before,              // node to insert before, or null to append
 //       key,                 // optional: buttons with another key are rebuilt
 //       className,           // optional, overrides the class ("" for none)
 //       childrenOnly,        // optional: only direct children count as already decorated
+//       anchor,              // shadow only: the element this slot's host belongs to (one host each)
+//       hostStyle,           // optional (shadow only): extra CSS for the host, e.g. a fixed position
 //     }],
 //     request(button, mode, slot) -> { prompt, email?, title?, okText?, onceKey? } | { error },
 //     oncePerKey: false,     // see below
@@ -35,6 +38,15 @@
 //   and each onceKey and mode fires at most once per page load. The button
 //   is disabled and dimmed while pending, stays so on success and is
 //   re-enabled after a failure so it can be retried. No error state.
+//
+// shadow (user-defined sites): each slot gets one host <span> carrying the
+// marker attributes, and the buttons live in its closed shadow root with the
+// adapter css adopted there, so the page's CSS cannot restyle or hide the
+// buttons themselves. A slot counts as decorated while the host made for its
+// anchor is still in parent, wherever the page has inserted nodes around it
+// (with childrenOnly: while any host of this adapter is directly in parent).
+// Keys are not supported in this mode. A click there also needs the host to
+// be visible and under the pointer (see exposed()).
 //
 // Security notes:
 // - Only a trusted click acts (event.isTrusted), so page scripts and page
@@ -73,10 +85,20 @@
     // `${onceKey}|${mode}` already sent this page load (oncePerKey only).
     const fired = new Set();
 
-    if (adapter.css) ui.installStyles(adapter.css);
+    if (adapter.css && !adapter.shadow) ui.installStyles(adapter.css);
 
     // Default clicks: busy while the request is out, then the result in the title.
-    function guardClick(button, label, mode, slot) {
+    // Shadow mode: a click counts only if the host is visible and is what
+    // sits under the pointer (with a closed root, elementFromPoint in the
+    // document returns the host), so a page cannot hide the button under
+    // something else and pass the user's click on to it. A keyboard click
+    // (detail 0) has no pointer position, so only visibility is checked.
+    function exposed(host, event) {
+      if (host.checkVisibility && !host.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      return event.detail === 0 || document.elementFromPoint(event.clientX, event.clientY) === host;
+    }
+
+    function guardClick(button, label, mode, slot, host) {
       let busy = false;
       let timer = 0;
 
@@ -96,6 +118,10 @@
         event.stopPropagation();
         event.preventDefault();
         if (!event.isTrusted || busy) return;
+        if (host && !exposed(host, event)) {
+          console.warn("[browser-2-agent]", "click ignored: the button was hidden or covered");
+          return;
+        }
         // Busy before the request so a double click cannot send twice.
         busy = true;
         let request;
@@ -152,7 +178,7 @@
       });
     }
 
-    function makeButton(mode, slot) {
+    function makeButton(mode, slot, host) {
       const label = adapter.labels[mode];
       const button = document.createElement("button");
       button.type = "button";
@@ -169,7 +195,7 @@
         button.addEventListener(type, (event) => event.stopPropagation());
       }
       if (adapter.oncePerKey) onceClick(button, mode, slot);
-      else guardClick(button, label, mode, slot);
+      else guardClick(button, label, mode, slot, host);
       return button;
     }
 
@@ -186,8 +212,49 @@
       return false;
     }
 
+    const isHost = (node) => node?.nodeType === 1 && node.getAttribute(MARK) === "host" && node.getAttribute(SITE_ATTR) === adapter.id;
+
+    // anchor -> its host. Checking only the nodes next to the insertion point
+    // would add a host each time the page inserts something beside it.
+    const hosts = new WeakMap();
+
+    function hostDecorated(slot) {
+      if (slot.childrenOnly) return [...slot.parent.children].some(isHost);
+      return hosts.get(slot.anchor)?.parentNode === slot.parent;
+    }
+
+    // !important in :host wins over the page's own (non-important) rules for
+    // the host element.
+    const HOST_CSS = `:host { all: initial !important; display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }`;
+
+    function makeHost(slot) {
+      const host = document.createElement("span");
+      host.setAttribute(MARK, "host");
+      host.setAttribute(SITE_ATTR, adapter.id);
+      const shadow = host.attachShadow({ mode: "closed" });
+      const css = `${HOST_CSS}\n${slot.hostStyle ? `:host { ${slot.hostStyle} }` : ""}\n${adapter.css || ""}`;
+      try {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(css);
+        shadow.adoptedStyleSheets = [sheet];
+      } catch {
+        const style = document.createElement("style");
+        style.textContent = css;
+        shadow.append(style);
+      }
+      for (const mode of modes) shadow.append(makeButton(mode, slot, host));
+      return host;
+    }
+
     function scan() {
       for (const slot of adapter.slots()) {
+        if (adapter.shadow) {
+          if (hostDecorated(slot)) continue;
+          const host = makeHost(slot);
+          if (slot.anchor) hosts.set(slot.anchor, host);
+          slot.parent.insertBefore(host, slot.before || null);
+          continue;
+        }
         if (decorated(slot)) continue;
         for (const mode of modes) slot.parent.insertBefore(makeButton(mode, slot), slot.before || null);
       }

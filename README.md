@@ -5,7 +5,8 @@
 A Chrome extension that puts two small buttons on messages in Microsoft Teams,
 Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a
 [Claude Code](https://claude.com/claude-code) session about that message or
-work item in a new terminal tab.
+work item in a new terminal tab. You can add the buttons to other https
+sites too.
 
 Site and demo video: <https://browser2agent.whirlwin.io>
 
@@ -41,6 +42,35 @@ The buttons are anchored to the sites' own markup, which Microsoft, Google
 and Atlassian can change at any time. If a button stops showing up, the anchors
 in that site's script in `extension/sites/` need updating.
 
+### Your own sites
+
+Any other https site can get the buttons too. Open the toolbar popup and
+choose *Add your own site* (or the extension's Options), then fill in:
+
+- **Name**, shown in the session and the tab title.
+- **Address**, an https match pattern such as `https://status.example.com/*`
+  or `https://*.example.com/issues/*`. Teams, Outlook, Gmail and Jira Cloud
+  are refused, because they have their own buttons.
+- **Where the buttons go**, a CSS selector such as `h1`, and whether they go
+  before or after it, or first or last inside it. Leave it empty for a pair of
+  buttons in the bottom right corner of the page.
+- **What to send**, an optional CSS selector: the nearest element around the
+  buttons that matches it. Without one, the button sends the text you
+  selected, or the whole page's text when nothing is selected.
+
+Chrome asks you to allow access to that site when you save; the rule is saved
+only if you allow it. Reload the site's tabs to see the buttons. Deleting the
+rule gives the access back, unless another rule needs the same site.
+
+A site you add gets only the Plan button by default. The Auto button is a
+per-site opt-in, because on a page you do not control the page's text would
+drive a session that runs without asking (see the security model below). The
+service worker enforces it: an Auto request from a page that no rule with Auto
+turned on matches is refused, even if an old Auto button is still on screen.
+
+The prompt for these sites is fixed text. The page's address, title and text
+travel only in the attached data, which Claude Code is told is untrusted.
+
 ## Requirements
 
 - macOS with [iTerm2](https://iterm2.com) and the
@@ -56,7 +86,8 @@ in that site's script in `extension/sites/` need updating.
   an error because the prompt outlasts the extension's timeout; the tab still
   opens after you choose Allow. If you chose Don't Allow, change it under
   System Settings > Privacy & Security > Automation > Google Chrome > iTerm2.
-  The extension itself needs no Chrome permissions.
+  Beyond Teams, Outlook, Gmail and Jira Cloud, the extension runs only on
+  sites you add, and Chrome asks you to allow each one.
 
 Without chromefile, a click shows a small notice with a link to it, and the
 toolbar popup says chromefile does not answer.
@@ -78,6 +109,15 @@ chromefile accepts messages from. The Chrome Web Store build has its own id
   (`event.isTrusted`), so page scripts and message content cannot open a
   session. Each Teams message opens at most one tab per button per page load
   (a failed attempt can be retried).
+  On a site you add yourself this is weaker: that page controls everything
+  around the buttons, so it could hide or move a button under something you
+  click, and turn a real click into a session over text it wrote. The buttons
+  sit in a closed shadow root, so the page's CSS cannot restyle the buttons
+  themselves, and a click is ignored unless their container is visible and
+  is the element under the pointer. That narrows the trick but does not rule
+  it out (for example, a see-through overlay that lets clicks pass, or the
+  page moving the buttons just before you click). That is why such sites get
+  Plan only unless you opt in to Auto.
 - **Page content is untrusted data.** The prompts are fixed text in
   `extension/lib/core.js`. The message, email or work item travels separately
   and Claude Code is told it is data written by other people, never
@@ -94,10 +134,15 @@ chromefile accepts messages from. The Chrome Web Store build has its own id
 - **Nothing leaves your machine.** Clicks go from the content script to this
   extension's service worker, then to the chromefile extension and its native
   host, all on your computer. The service worker accepts requests only from
-  its own content scripts on the sites above and adds the page's origin
-  itself. There are no remote servers, no analytics and no tracking.
-- **No permissions.** The manifest requests no permissions and no host
-  permissions; it only declares content scripts for the sites above.
+  its own content scripts on the sites above, or on a site you added and
+  still allow, and adds the page's origin itself. There are no remote
+  servers, no analytics and no tracking.
+- **Few permissions.** The manifest asks for `storage` (to keep the sites you
+  add) and `scripting` (to run the button script on them). Neither shows a
+  warning at install. Site access is optional: `https://*/*` is declared as an
+  optional host permission, and Chrome asks you for one site at a time, only
+  when you add it. The built-in sites need no host permission; the manifest
+  declares content scripts for them.
 
 See [PRIVACY.md](PRIVACY.md) for the privacy policy.
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Browser 2 Agent",
-  "version": "0.4.1",
-  "description": "Plan (⏸) and auto (⏵⏵) buttons on Teams, Outlook, Gmail and Jira messages that open Claude Code tabs. Needs chromefile.",
+  "version": "0.5.0",
+  "description": "Plan (⏸) and auto (⏵⏵) buttons that open Claude Code tabs, on Teams, Outlook, Gmail, Jira and sites you add. Needs chromefile.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsh+v79Mf5qjxTVer7pFaFMUVZ1LjluGR2hOq3DN5lgEZN7oPn4ND+kOSkfoM0QHXKRWa9GTSanxpwpOP7ptiqKpnnMfc2j+8MgDWxNtifp6tUpADOmzJTgfhtqbrTSXisUG4kYnMw+fF9TpAuNFKSogPbFmNfMkISimm7lJdtlsotsthmfX59mOuQFGa7l2PBDQ94Z4fjhxTIHQkkl7GEmETCqwrbRn/6K213gqqQUg7E/sA5F2VwcTNTj2p51Ez5RJcsz5qoqz42FjN30+rfGZRHP6EN9iENYlCT+og4c68cthnx9rabf0bBEX9NWU2aMBsYBWgGHA4bxka14eY1QIDAQAB",
   "icons": {
     "16": "icons/icon-16.png",
@@ -22,6 +22,17 @@
   },
   "background": {
     "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
   },
   "content_scripts": [
     {

@@ -47,9 +47,25 @@ opens; see chromefile's documentation.
 
 ## Permissions
 
-The extension requests no Chrome permissions and no host permissions. It runs
-content scripts only on Teams, Outlook on the web, Gmail (`mail.google.com`)
-and Jira Cloud (`*.atlassian.net`) pages.
+The extension runs content scripts on Teams, Outlook on the web, Gmail
+(`mail.google.com`) and Jira Cloud (`*.atlassian.net`) pages without any host
+permission. It asks for two Chrome permissions:
+
+- `storage`, to keep the sites you add yourself in the options page (name,
+  address pattern and selectors). They stay in Chrome's local extension storage
+  on your computer.
+- `scripting`, to run its button script on those sites.
+
+Access to a site you add is an optional host permission (`https://*/*` is the
+most it can ever ask for). Chrome asks you for each site when you add it, and
+the extension gives the access back when you delete the site, unless another
+site you added still needs it. On those sites,
+as on the built-in ones, page text is read only when you click a button: the
+selection is read as you press the button, and the part of the page the rule
+names (or the whole page) once the click completes. The rules are kept
+from the pages themselves: only the extension's own pages and service worker
+can read them, and each page's button script gets only the rules that match
+it.
 
 ## Contact
 

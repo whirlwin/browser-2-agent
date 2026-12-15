@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser 2 Agent: your own sites</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-32.png" width="32" height="32" alt="">
+    <h1>Browser 2 Agent: your own sites</h1>
+  </header>
+  <p>Teams, Outlook, Gmail and Jira Cloud have their own buttons. Add any other https site here, and choose where its buttons go and which part of the page they send. Chrome asks you to allow access to each site you add. Reload the site's tabs after a change.</p>
+
+  <h2>Sites</h2>
+  <p id="empty" class="muted">No sites yet.</p>
+  <ul id="rules"></ul>
+
+  <h2 id="form-title">Add a site</h2>
+  <form id="form" novalidate>
+    <label>Name
+      <input id="name" maxlength="60" placeholder="Status page" required>
+    </label>
+    <label>Address
+      <input id="match" maxlength="300" placeholder="https://status.example.com/*" spellcheck="false" required>
+      <span class="hint">An https address with <code>*</code> as a wildcard, such as <code>https://example.com/*</code> or <code>https://*.example.com/issues/*</code>.</span>
+    </label>
+    <label>Where the buttons go (CSS selector)
+      <input id="anchor" maxlength="300" placeholder="h1" spellcheck="false">
+      <span class="hint">Leave empty for a pair of buttons in the bottom right corner of the page.</span>
+    </label>
+    <label>Position next to it
+      <select id="position">
+        <option value="after">After it</option>
+        <option value="before">Before it</option>
+        <option value="prepend">Inside it, first</option>
+        <option value="append">Inside it, last</option>
+      </select>
+    </label>
+    <label>What to send (CSS selector, optional)
+      <input id="item" maxlength="300" placeholder="article" spellcheck="false">
+      <span class="hint">The nearest element around the buttons that matches. Leave empty to send the text you selected, or the whole page when nothing is selected.</span>
+    </label>
+    <label class="check">
+      <input id="allowAuto" type="checkbox">
+      <span>Also show the Auto button (⏵⏵)</span>
+    </label>
+    <p class="warning">Auto starts a Claude Code session that works without asking before each action Claude Code judges safe. On a site you do not control, the page's text then drives that session, and whoever wrote it can try to steer it. Turn this on only for sites whose content you trust.</p>
+    <p id="error" class="error" role="alert"></p>
+    <div class="actions">
+      <button id="save" type="submit">Add site</button>
+      <button id="cancel" type="button" hidden>Cancel</button>
+    </div>
+  </form>
+  <script src="../lib/core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

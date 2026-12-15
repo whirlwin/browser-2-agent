@@ -20,6 +20,8 @@ the listing can be updated from the repo.
 ```
 Browser 2 Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
 
+You can add the buttons to other https sites in the options page. Chrome asks you for access to each one, and such sites get only the plan button unless you turn on auto for that site.
+
 Plan (⏸) opens the session in Claude Code's plan mode: it shows you the item and then waits for you to say what to do.
 Auto (⏵⏵) opens the session in Claude Code's auto mode: it starts working on what the item asks right away, without asking before each action Claude Code judges safe, and is told to stop and ask before anything destructive or outward-facing. Use plan for mail from people you do not know.
 
@@ -30,8 +32,11 @@ Privacy: the clicked item's text goes only to the chromefile extension on the sa
 
 ## Privacy practices
 
-- **Single purpose:** Add buttons to Teams, Outlook, Gmail and Jira pages that open a Claude Code terminal session about the clicked message or work item, through the locally installed chromefile extension.
-- **Permissions:** none. The extension requests no permissions and no host permissions; it only declares content scripts for Teams, Outlook, Gmail and `*.atlassian.net` pages, which is where the buttons appear.
+- **Single purpose:** Add buttons to Teams, Outlook, Gmail and Jira pages, and to other https sites the user adds, that open a Claude Code terminal session about the clicked message, work item or page, through the locally installed chromefile extension.
+- **Permissions:** `storage` and `scripting`, plus `https://*/*` as an optional host permission requested one site at a time. The built-in sites (Teams, Outlook, Gmail and `*.atlassian.net`) are declared content scripts and need no host permission.
+  - **storage justification:** keeps the list of sites the user added in the options page (name, address pattern, CSS selectors), in local extension storage only.
+  - **scripting justification:** registers the button script on the sites the user added, with `chrome.scripting.registerContentScripts`, only for sites the user granted access to.
+  - **Host permission justification (optional `https://*/*`):** nothing is granted at install. When the user adds a site in the options page, the extension asks Chrome for access to that one site (`https://<that host>/*`), so the buttons can appear there. Deleting the site gives the access back, unless another added site still needs it.
 - **Remote code:** No, all code is in the package.
 - **Data use:** "Personal communications" (the clicked message, email or work item key, only on click) and "Website content". Not sold, not used for anything unrelated to the single purpose, not used for creditworthiness. It is passed only to the chromefile extension on the same device.
 - **Privacy policy URL:** https://github.com/whirlwin/browser-2-agent/blob/main/PRIVACY.md
