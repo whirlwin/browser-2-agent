@@ -63,14 +63,14 @@ toolbar popup says chromefile does not answer.
 
 ## Install
 
-- **Chrome Web Store:** coming soon.
+- **Chrome Web Store:** [install Browser 2 Agent](https://chromewebstore.google.com/detail/browser-2-agent/kjdbfiikhillaafopiklhjhjcioejedh).
 - **Load unpacked:** clone this repo, open `chrome://extensions`, turn on
   Developer mode, choose *Load unpacked* and pick the `extension/` folder.
 
 The manifest carries a fixed public `key`, so the unpacked extension always
 gets the same id (`ifijanjjndpinimkbobdpkejgdepfddf`), which is the id
-chromefile accepts messages from. A Chrome Web Store build gets its own id from
-the store, so it works only once chromefile accepts that id too.
+chromefile accepts messages from. The Chrome Web Store build has its own id
+(`kjdbfiikhillaafopiklhjhjcioejedh`), which chromefile accepts as well.
 
 ## Security model
 
