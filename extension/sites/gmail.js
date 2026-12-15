@@ -19,25 +19,18 @@
 // "Reply"); a localized Gmail will not match the labels.
 (() => {
   "use strict";
-  if (globalThis.__browser2AgentGmail) return;
-  globalThis.__browser2AgentGmail = true;
-
   const core = globalThis.Browser2Agent;
-  const ui = globalThis.Browser2AgentUI;
 
   // An expanded message; collapsed ones in a thread lack data-message-id.
   const MESSAGE = "div.adn[data-message-id]";
   const ACTIONS = "td.gH.acX";
   const SUBJECT = "h2.hP";
-  const MARK = "data-browser-2-agent";
   const LABELS = {
     wait: "Plan (⏸): open a Claude Code session about this email (it waits for you)",
     work: "Auto (⏵⏵): have Claude Code start working on what this email asks",
   };
-  const OK_MS = 2000;
-  const ERROR_MS = 5000;
 
-  ui.installStyles(`
+  const CSS = `
 .browser-2-agent-gmail {
   all: unset;
   box-sizing: border-box;
@@ -64,7 +57,7 @@
 .browser-2-agent-gmail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
 .browser-2-agent-gmail[data-browser-2-agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
 .browser-2-agent-gmail svg { display: block; pointer-events: none; }
-`);
+`;
 
   // Email data ----------------------------------------------------------------
 
@@ -122,58 +115,7 @@
     return core.gmailLink(threadId, location.href);
   }
 
-  // Button --------------------------------------------------------------------
-
-  function makeButton(mode) {
-    const label = LABELS[mode];
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "browser-2-agent-gmail";
-    button.setAttribute(MARK, "button");
-    button.setAttribute("data-browser-2-agent-mode", mode);
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    button.append(ui.icon(mode, 20));
-    let busy = false;
-    let timer = 0;
-
-    function settle(title, state, ms) {
-      busy = false;
-      button.removeAttribute("aria-busy");
-      button.title = title;
-      if (state) button.setAttribute("data-browser-2-agent-state", state);
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        button.title = label;
-        button.removeAttribute("data-browser-2-agent-state");
-      }, ms);
-    }
-
-    // Gmail collapses the message or runs keyboard shortcuts on these; keep
-    // them ours.
-    for (const type of ["mousedown", "pointerdown", "mouseup", "pointerup", "dblclick", "keydown"]) {
-      button.addEventListener(type, (event) => event.stopPropagation());
-    }
-    button.addEventListener("click", async (event) => {
-      event.stopPropagation();
-      event.preventDefault();
-      if (!event.isTrusted || busy) return;
-      // Read at click time: Gmail may have re-rendered the message.
-      const message = button.closest(MESSAGE);
-      if (!message) {
-        settle("This email is no longer on screen; open it again.", "error", ERROR_MS);
-        return;
-      }
-      busy = true;
-      clearTimeout(timer);
-      button.removeAttribute("data-browser-2-agent-state");
-      button.setAttribute("aria-busy", "true");
-      const reply = await ui.spawn({ prompt: core.gmailPrompt(mode, threadLink(message)), email: collectEmail(message), mode });
-      if (reply.ok) settle("Opened in Claude Code", null, OK_MS);
-      else settle(String(reply.error), "error", ERROR_MS);
-    });
-    return button;
-  }
+  // Buttons -------------------------------------------------------------------
 
   // The direct child of `cell` that contains `node`.
   function cellChild(cell, node) {
@@ -185,36 +127,37 @@
   // before the Add reaction button's wrapper, or right before Reply's if
   // there is no Add reaction; without either, the message is skipped. Both
   // are looked up inside the cell only, since the message holds other Reply
-  // and reaction buttons further down.
-  function decorate(message) {
-    const cell = message.querySelector(ACTIONS);
-    if (!cell || cell.closest(MESSAGE) !== message) return;
-    // Any of our buttons anywhere in the cell counts, not just a neighbour of
-    // the anchor, so nothing else inserted there can make them multiply.
-    if (cell.querySelector(`[${MARK}="button"]`)) return;
-    const before =
-      cellChild(cell, cell.querySelector('button[aria-label="Add reaction"]')) ||
-      cellChild(cell, cell.querySelector('button[aria-label="Reply"]'));
-    if (!before) return;
-    for (const mode of core.MODES) cell.insertBefore(makeButton(mode), before);
+  // and reaction buttons further down. Any of our buttons anywhere in the
+  // cell counts as decorated (the runtime's default), not just a neighbour
+  // of the anchor, so nothing else inserted there can make them multiply.
+  function slots() {
+    const list = [];
+    for (const message of document.querySelectorAll(MESSAGE)) {
+      const cell = message.querySelector(ACTIONS);
+      if (!cell || cell.closest(MESSAGE) !== message) continue;
+      const before =
+        cellChild(cell, cell.querySelector('button[aria-label="Add reaction"]')) ||
+        cellChild(cell, cell.querySelector('button[aria-label="Reply"]'));
+      if (!before) continue;
+      list.push({ parent: cell, before });
+    }
+    return list;
   }
 
-  function scan() {
-    for (const message of document.querySelectorAll(MESSAGE)) decorate(message);
+  function request(button, mode) {
+    // Read at click time: Gmail may have re-rendered the message.
+    const message = button.closest(MESSAGE);
+    if (!message) return { error: "This email is no longer on screen; open it again." };
+    return { prompt: core.gmailPrompt(mode, threadLink(message)), email: collectEmail(message) };
   }
 
-  // A timer rather than requestAnimationFrame: rAF is paused in background
-  // tabs, so messages opened while Gmail is hidden would stay undecorated.
-  let pending = false;
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    setTimeout(() => {
-      pending = false;
-      scan();
-    }, 50);
-  }
-
-  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-  schedule();
+  globalThis.Browser2AgentSite.register({
+    id: "gmail",
+    css: CSS,
+    iconSize: 20,
+    labels: LABELS,
+    debounceMs: 50,
+    slots,
+    request,
+  });
 })();

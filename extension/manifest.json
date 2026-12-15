@@ -32,7 +32,8 @@
       "js": [
         "lib/core.js",
         "lib/ui.js",
-        "content/teams.js"
+        "lib/site.js",
+        "sites/teams.js"
       ],
       "run_at": "document_idle"
     },
@@ -44,7 +45,8 @@
       "js": [
         "lib/core.js",
         "lib/ui.js",
-        "content/outlook.js"
+        "lib/site.js",
+        "sites/outlook.js"
       ],
       "run_at": "document_idle"
     },
@@ -55,7 +57,8 @@
       "js": [
         "lib/core.js",
         "lib/ui.js",
-        "content/gmail.js"
+        "lib/site.js",
+        "sites/gmail.js"
       ],
       "run_at": "document_idle"
     },
@@ -66,7 +69,8 @@
       "js": [
         "lib/core.js",
         "lib/ui.js",
-        "content/jira.js"
+        "lib/site.js",
+        "sites/jira.js"
       ],
       "run_at": "document_idle"
     }

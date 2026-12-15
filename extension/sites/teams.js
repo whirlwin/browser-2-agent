@@ -24,11 +24,7 @@
 // Anchors are Teams' data-tid attributes and ids, which Microsoft may rename.
 (() => {
   "use strict";
-  if (globalThis.__browser2AgentTeams) return;
-  globalThis.__browser2AgentTeams = true;
-
   const core = globalThis.Browser2Agent;
-  const ui = globalThis.Browser2AgentUI;
 
   const POPOVER_ID = /^(\d+)-popover-surface$/;
   const MESSAGE_BODY_ID = /^message-body-(\d+)$/;
@@ -150,56 +146,7 @@
     return { email: core.teamsEmail({ chatName: chatName(), earlier, target }), text: target.text };
   }
 
-  // Button ----------------------------------------------------------------------
-
-  // `${chatId}|${mid}|${mode}` already sent this page load.
-  const fired = new Set();
-
-  function fire(chatId, mid, mode) {
-    const { email, text } = collectMessage(mid);
-    const link = core.TEAMS_CHANNEL_ID.test(chatId) ? channelLink(chatId, mid) : "";
-    const title = core.teamsTitle({ chatName: chatName(), chatId, text, mode });
-    return ui.spawn({ prompt: core.teamsPrompt({ chatId, mid, link, mode }), email, title, mode });
-  }
-
-  function makeButton(mid, template, mode) {
-    const label = LABELS[mode];
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute(BUTTON_ATTR, mid);
-    button.setAttribute("data-browser-2-agent-mode", mode);
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    // The presets' own classes, so it sizes and hovers like them.
-    if (template?.className) button.className = template.className;
-    button.append(ui.icon(mode));
-    // Keep Teams from treating a press on the button as a press outside the
-    // toolbar (closing the popover before the click lands).
-    for (const type of ["mousedown", "pointerdown", "mouseup", "pointerup"]) {
-      button.addEventListener(type, (event) => event.stopPropagation());
-    }
-    button.addEventListener("click", (event) => {
-      if (!event.isTrusted) return;
-      event.preventDefault();
-      event.stopPropagation();
-      // "" is allowed: a post opened from Activity has no id on screen, and
-      // the prompt tells the session to locate it.
-      const chatId = currentChatId();
-      const key = `${chatId}|${mid}|${mode}`;
-      if (fired.has(key)) return;
-      fired.add(key);
-      button.disabled = true;
-      button.style.opacity = "0.5";
-      fire(chatId, mid, mode).then((reply) => {
-        // Let a failed request be retried.
-        if (reply.ok) return;
-        fired.delete(key);
-        button.disabled = false;
-        button.style.opacity = "";
-      });
-    });
-    return button;
-  }
+  // Buttons ---------------------------------------------------------------------
 
   // The message a reactions toolbar belongs to: a chat's popover id, or a
   // channel post's inline "message-body-<mid>" container.
@@ -210,35 +157,45 @@
     return MESSAGE_BODY_ID.exec(toolbar.closest('[id^="message-body-"]')?.id || "")?.[1] || "";
   }
 
-  function scan() {
+  function slots() {
+    const list = [];
     for (const toolbar of document.querySelectorAll('[data-tid="message-reactions-toolbar"]')) {
       const mid = toolbarMid(toolbar);
       if (!mid) continue;
-      const existing = [...toolbar.querySelectorAll(`[${BUTTON_ATTR}]`)];
-      // Teams reuses the popover for the next message hovered: rebuild for the new id.
-      if (existing.length === 2 && existing.every((b) => b.getAttribute(BUTTON_ATTR) === mid)) continue;
-      existing.forEach((b) => b.remove());
+      // The presets' own classes, so the buttons size and hover like them.
       const template = toolbar.querySelector('[data-tid^="message-actions-"]');
       const more = toolbar.querySelector('[data-tid="expanded-reactions-picker-entry"]');
-      for (const mode of core.MODES) {
-        const button = makeButton(mid, template, mode);
-        if (more && more.parentElement === toolbar) toolbar.insertBefore(button, more);
-        else toolbar.append(button);
-      }
+      list.push({
+        parent: toolbar,
+        before: more && more.parentElement === toolbar ? more : null,
+        key: mid,
+        className: template?.className || "",
+      });
     }
+    return list;
   }
 
-  // A timer rather than requestAnimationFrame: rAF is paused in background tabs.
-  let pending = false;
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    setTimeout(() => {
-      pending = false;
-      scan();
-    }, 100);
+  function request(button, mode, slot) {
+    const mid = slot.key;
+    // "" is allowed: a post opened from Activity has no id on screen, and
+    // the prompt tells the session to locate it.
+    const chatId = currentChatId();
+    const { email, text } = collectMessage(mid);
+    const link = core.TEAMS_CHANNEL_ID.test(chatId) ? channelLink(chatId, mid) : "";
+    const title = core.teamsTitle({ chatName: chatName(), chatId, text, mode });
+    return { prompt: core.teamsPrompt({ chatId, mid, link, mode }), email, title, onceKey: `${chatId}|${mid}` };
   }
 
-  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-  schedule();
+  globalThis.Browser2AgentSite.register({
+    id: "teams",
+    labels: LABELS,
+    debounceMs: 100,
+    // Keep Teams from treating a press on a button as a press outside the
+    // toolbar (closing the popover before the click lands).
+    swallow: ["mousedown", "pointerdown", "mouseup", "pointerup"],
+    keyAttr: BUTTON_ATTR,
+    oncePerKey: true,
+    slots,
+    request,
+  });
 })();

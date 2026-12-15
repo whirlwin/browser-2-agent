@@ -39,7 +39,7 @@ host opens the terminal tab and runs `claude`.
 
 The buttons are anchored to the sites' own markup, which Microsoft, Google
 and Atlassian can change at any time. If a button stops showing up, the anchors
-in `extension/content/` need updating.
+in that site's script in `extension/sites/` need updating.
 
 ## Requirements
 
@@ -114,6 +114,25 @@ scripts/package.sh    # dist/browser-2-agent-<version>.zip for the Web Store (ne
 
 `scripts/package.sh` drops the manifest's `key` field, which the Web Store
 does not accept.
+
+### Adding a site
+
+Each site is one script in `extension/sites/` on top of a shared runtime,
+`extension/lib/site.js`, which builds the buttons, accepts only trusted
+clicks and rescans the page as it changes. Its header comment documents the
+adapter.
+
+1. Write `extension/sites/<id>.js`: find where the buttons go (`slots()`) and
+   what to send when one is clicked (`request()`), then call
+   `Browser2AgentSite.register({ id, labels, css, debounceMs, slots, request })`.
+   Put the prompt builder in `extension/lib/core.js`, with a test.
+2. Add a `content_scripts` entry to `extension/manifest.json` that loads
+   `lib/core.js`, `lib/ui.js`, `lib/site.js` and `sites/<id>.js` on the
+   site's pages.
+3. Add the site's origin to `ALLOWED_ORIGINS` in `extension/lib/core.js`, or
+   the service worker refuses its requests.
+4. Add a demo page under `scripts/demo/pages/` with just the markup the
+   script anchors to.
 
 ## License
 

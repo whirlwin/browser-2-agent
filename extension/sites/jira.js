@@ -22,11 +22,7 @@
 // Anchors are Jira's data-testid attributes, which Atlassian may rename.
 (() => {
   "use strict";
-  if (globalThis.__browser2AgentJira) return;
-  globalThis.__browser2AgentJira = true;
-
   const core = globalThis.Browser2Agent;
-  const ui = globalThis.Browser2AgentUI;
 
   const SITE = core.jiraSite(location.origin);
   if (!SITE || location.pathname.startsWith("/wiki")) return;
@@ -34,15 +30,12 @@
   const STATUS = '[data-testid="issue.views.issue-base.foundation.status.status-field-wrapper"]';
   const KEY_ITEM = '[data-testid="issue.views.issue-base.foundation.breadcrumbs.current-issue.item"]';
   const SUMMARY = 'h1[data-testid="issue.views.issue-base.foundation.summary.heading"]';
-  const MARK = "data-browser-2-agent";
   const LABELS = {
     wait: "Plan (⏸): open a Claude Code session about this work item (it waits for you)",
     work: "Auto (⏵⏵): have Claude Code start working on this work item",
   };
-  const OK_MS = 2000;
-  const ERROR_MS = 5000;
 
-  ui.installStyles(`
+  const CSS = `
 .browser-2-agent-jira {
   all: unset;
   box-sizing: border-box;
@@ -65,7 +58,7 @@
 .browser-2-agent-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
 .browser-2-agent-jira[data-browser-2-agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
 .browser-2-agent-jira svg { display: block; pointer-events: none; }
-`);
+`;
 
   // The nearest element matching `selector` in the closest ancestor of `node`
   // that has one: a board can show a side panel and a modal at once, so this
@@ -88,76 +81,33 @@
     return core.jiraKeyFromUrl(location.href);
   }
 
-  function makeButton(mode) {
-    const label = LABELS[mode];
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "browser-2-agent-jira";
-    button.setAttribute(MARK, "button");
-    button.setAttribute("data-browser-2-agent-mode", mode);
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    button.append(ui.icon(mode));
-    let busy = false;
-    let timer = 0;
-
-    function settle(title, state, ms) {
-      busy = false;
-      button.removeAttribute("aria-busy");
-      button.title = title;
-      if (state) button.setAttribute("data-browser-2-agent-state", state);
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        button.title = label;
-        button.removeAttribute("data-browser-2-agent-state");
-      }, ms);
-    }
-
-    for (const type of ["mousedown", "pointerdown", "mouseup", "pointerup", "dblclick", "keydown"]) {
-      button.addEventListener(type, (event) => event.stopPropagation());
-    }
-    button.addEventListener("click", async (event) => {
-      event.stopPropagation();
-      event.preventDefault();
-      if (!event.isTrusted || busy) return;
-      const key = issueKey(button);
-      if (!key) {
-        settle("Could not read this work item's key.", "error", ERROR_MS);
-        return;
-      }
-      busy = true;
-      clearTimeout(timer);
-      button.removeAttribute("data-browser-2-agent-state");
-      button.setAttribute("aria-busy", "true");
-      const summary = nearest(button, SUMMARY)?.textContent || "";
-      const reply = await ui.spawn({ prompt: core.jiraPrompt(key, mode, SITE), title: core.jiraTitle(key, summary, mode), mode });
-      if (reply.ok) settle(mode === "work" ? `Claude Code is starting on ${key}` : `Opened ${key} in Claude Code`, null, OK_MS);
-      else settle(String(reply.error), "error", ERROR_MS);
-    });
-    return button;
+  // Right after each status picker. Every sibling counts, not just the next
+  // one (childrenOnly): if anything else is inserted right after the status
+  // picker (another extension, or Jira itself), a next-sibling check adds a
+  // new pair on every mutation.
+  function slots() {
+    return [...document.querySelectorAll(STATUS)].map((status) => (
+      { parent: status.parentElement, before: status.nextSibling, childrenOnly: true }
+    ));
   }
 
-  function scan() {
-    for (const status of document.querySelectorAll(STATUS)) {
-      // Look at every sibling, not just the next one: if anything else is
-      // inserted right after the status picker (another extension, or Jira
-      // itself), a next-sibling check adds a new pair on every mutation.
-      if (status.parentElement?.querySelector(`:scope > [${MARK}="button"]`)) continue;
-      status.after(makeButton("wait"), makeButton("work"));
-    }
+  function request(button, mode) {
+    const key = issueKey(button);
+    if (!key) return { error: "Could not read this work item's key." };
+    const summary = nearest(button, SUMMARY)?.textContent || "";
+    return {
+      prompt: core.jiraPrompt(key, mode, SITE),
+      title: core.jiraTitle(key, summary, mode),
+      okText: mode === "work" ? `Claude Code is starting on ${key}` : `Opened ${key} in Claude Code`,
+    };
   }
 
-  // A timer rather than requestAnimationFrame: rAF is paused in background tabs.
-  let pending = false;
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    setTimeout(() => {
-      pending = false;
-      scan();
-    }, 50);
-  }
-
-  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-  schedule();
+  globalThis.Browser2AgentSite.register({
+    id: "jira",
+    css: CSS,
+    labels: LABELS,
+    debounceMs: 50,
+    slots,
+    request,
+  });
 })();
