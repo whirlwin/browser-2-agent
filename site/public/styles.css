@@ -267,35 +267,12 @@ main {
   border-radius: var(--radius);
 }
 
-/* Lists and commands ------------------------------------------------- */
+/* Lists ---------------------------------------------------------- */
 
 .list { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--ink-dim); }
 .list li + li { margin-top: 0.5rem; }
 .list li::marker { color: var(--phosphor-2); }
 .list strong { color: var(--ink); }
-
-.cmd__line {
-  display: flex; gap: 0.7rem;
-  margin: 0 0 1rem;
-  padding: 0.55rem 0.85rem;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--phosphor-2);
-  border-radius: var(--radius);
-}
-/* The prompt is drawn by CSS, so selecting the line copies only the command. */
-.cmd__line::before {
-  content: "$";
-  flex: none;
-  font-weight: 700;
-  color: var(--phosphor);
-}
-.cmd__text {
-  min-width: 0;
-  font-size: 0.8rem;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
 .repo { margin: 0; }
 
 .foot {
