@@ -273,7 +273,6 @@ main {
 .list li + li { margin-top: 0.5rem; }
 .list li::marker { color: var(--phosphor-2); }
 .list strong { color: var(--ink); }
-.repo { margin: 0; }
 
 .foot {
   margin-top: 2.5rem;
