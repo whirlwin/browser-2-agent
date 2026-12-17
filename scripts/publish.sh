@@ -4,7 +4,7 @@
 # cannot be scripted (Chrome blocks extensions on Web Store pages), so this
 # is the only way to release without clicking.
 #
-#   scripts/publish.sh           package (if needed), upload, submit
+#   scripts/publish.sh           package, upload, submit
 #   scripts/publish.sh --upload  upload only, leave the draft unsubmitted
 #   scripts/publish.sh --status  show the store item's state
 #
@@ -66,7 +66,9 @@ fi
 
 version="$(jq -r .version extension/manifest.json)"
 zip="dist/browser-2-agent-$version.zip"
-[ -f "$zip" ] || scripts/package.sh
+# Always rebuild: a zip left over from an earlier run of the same version
+# would ship stale code.
+scripts/package.sh
 echo "Uploading $zip (version $version) to item $ITEM_ID..."
 reply="$(api -X PUT -T "$zip" "$UPLOAD_API")"
 state="$(jq -r .uploadState <<<"$reply")"
