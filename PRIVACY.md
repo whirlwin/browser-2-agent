@@ -17,6 +17,11 @@ only for the item you clicked:
 - **Gmail:** the subject, sender, recipients, date and body of the email you
   clicked, the thread's id and the account number in the Gmail page address.
 - **Jira:** the work item's key and summary, and the address of the Jira site.
+- **Toolbar popup:** when you press Plan or Auto in the extension's toolbar
+  popup, the tab you are on: its title, address, and the text you selected
+  (or the whole page's text when nothing is selected). On a Jira work item,
+  only its key, summary and site address. Nothing is read when you only open
+  the popup.
 
 Before a click, the extension only looks at the page's structure to decide
 where to place its buttons. It does not read or keep message content.
@@ -49,12 +54,16 @@ opens; see chromefile's documentation.
 
 The extension runs content scripts on Teams, Outlook on the web, Gmail
 (`mail.google.com`) and Jira Cloud (`*.atlassian.net`) pages without any host
-permission. It asks for two Chrome permissions:
+permission. It asks for three Chrome permissions:
 
 - `storage`, to keep the sites you add yourself in the options page (name,
   address pattern and selectors). They stay in Chrome's local extension storage
   on your computer.
-- `scripting`, to run its button script on those sites.
+- `scripting`, to run its button script on those sites, and to read the tab
+  you are on when you press Plan or Auto in the toolbar popup.
+- `activeTab`, which gives access to the tab you are on only after you open
+  the toolbar popup on it, and only until that tab navigates away. The
+  extension reads that tab only when you then press Plan or Auto.
 
 Access to a site you add is an optional host permission (`https://*/*` is the
 most it can ever ask for). Chrome asks you for each site when you add it, and

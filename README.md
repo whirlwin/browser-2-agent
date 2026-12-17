@@ -36,7 +36,8 @@ host opens the terminal tab and runs `claude`.
 | Teams (`teams.cloud.microsoft`, `teams.microsoft.com`) | In a message's hover bar, next to the preset reactions. Chats, your notes chat and channel posts, including posts opened from the Activity feed (their channel id is not on the page, so the session is told to locate the post itself). |
 | Outlook (`outlook.cloud.microsoft`, `outlook.office.com`) | Next to Reactions (or Reply) on each expanded email. English Outlook only: the anchors are its English labels. |
 | Gmail (`mail.google.com`) | Before Add reaction (or Reply) on each expanded email. English Gmail only: the anchors are its English labels. |
-| Jira Cloud (`*.atlassian.net`) | Right after the status picker on a work item: full page, side panel or modal. |
+| Jira Cloud (`*.atlassian.net`) | On a work item (full page, side panel or modal): right after the status picker in the older issue view, or at the end of the sidebar's Watch and More actions row in the newer layout. |
+| Toolbar popup, any https page | Plan and Auto in the extension's toolbar popup, for the tab you are on. A fallback for when the in-page buttons do not show. |
 
 The buttons are anchored to the sites' own markup, which Microsoft, Google
 and Atlassian can change at any time. If a button stops showing up, the anchors
@@ -70,6 +71,16 @@ turned on matches is refused, even if an old Auto button is still on screen.
 
 The prompt for these sites is fixed text. The page's address, title and text
 travel only in the attached data, which Claude Code is told is untrusted.
+
+### From the toolbar popup
+
+The toolbar popup has its own Plan and Auto buttons for the tab you are on,
+on any https page, with nothing to set up. Use them when the in-page buttons
+do not show (the site changed its markup, or you never added the site). They
+send the text you selected on the page, or the whole page's text when
+nothing is selected. On a Jira Cloud work item they send only its key, like
+the in-page Jira buttons. Chrome's own pages and the Web Store cannot be
+read, so the buttons report an error there.
 
 ## Requirements
 
@@ -118,6 +129,11 @@ chromefile accepts messages from. The Chrome Web Store build has its own id
   it out (for example, a see-through overlay that lets clicks pass, or the
   page moving the buttons just before you click). That is why such sites get
   Plan only unless you opt in to Auto.
+  The toolbar popup offers both Plan and Auto on any https page, because
+  that click happens in the extension's own popup, which no page can draw
+  over, script or fake. The service worker takes the request only from the
+  popup page itself, reads the tab and builds the prompt; the popup sends
+  just the tab and the mode.
 - **Page content is untrusted data.** The prompts are fixed text in
   `extension/lib/core.js`. The message, email or work item travels separately
   and Claude Code is told it is data written by other people, never
@@ -130,16 +146,20 @@ chromefile accepts messages from. The Chrome Web Store build has its own id
   click. Use Plan for mail from people you do not know.
 - **Jira text is not sent at all.** For Jira, only the validated issue key and
   site go into the prompt; the session reads the work item itself with your
-  own Jira tooling.
+  own Jira tooling. The one exception is the toolbar popup on a Jira page that
+  is not a work item (a board without a selected item, say): it sends that
+  page's text like on any other site.
 - **Nothing leaves your machine.** Clicks go from the content script to this
   extension's service worker, then to the chromefile extension and its native
   host, all on your computer. The service worker accepts requests only from
   its own content scripts on the sites above, or on a site you added and
-  still allow, and adds the page's origin itself. There are no remote
+  still allow, or from its own toolbar popup, and adds the page's origin
+  itself. There are no remote
   servers, no analytics and no tracking.
 - **Few permissions.** The manifest asks for `storage` (to keep the sites you
-  add) and `scripting` (to run the button script on them). Neither shows a
-  warning at install. Site access is optional: `https://*/*` is declared as an
+  add), `scripting` (to run the button script on them) and `activeTab` (to
+  read the tab you are on, only after you open the toolbar popup and press
+  Plan or Auto). None shows a warning at install. Site access is optional: `https://*/*` is declared as an
   optional host permission, and Chrome asks you for one site at a time, only
   when you add it. The built-in sites need no host permission; the manifest
   declares content scripts for them.

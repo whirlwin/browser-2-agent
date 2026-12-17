@@ -44,3 +44,16 @@ button {
   font: inherit; padding: 4px 12px; border-radius: 6px; cursor: pointer;
   border: 1px solid #48968c; background: #48968c; color: #ffffff;
 }
+
+/* The page buttons wear the in-page icons' colours: teal plan, amber auto
+   (dark text, since white on amber is unreadable). */
+.page { margin: 12px 0; padding: 10px 0; border-block: 1px solid rgba(127, 127, 127, 0.25); }
+.page .hint { margin: 0 0 8px; color: var(--muted); }
+.actions { display: flex; gap: 8px; }
+button.spawn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; font-weight: 600; }
+button.spawn svg { width: 14px; height: 14px; fill: currentColor; }
+button.spawn svg path { stroke: currentColor; }
+button.spawn.work { border-color: var(--work); background: var(--work); color: #1f2128; }
+button.spawn:disabled { opacity: 0.45; cursor: not-allowed; }
+#page-status { margin: 8px 0 0; }
+#page-status:empty { display: none; }

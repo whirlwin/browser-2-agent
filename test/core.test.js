@@ -146,6 +146,9 @@ test("jiraKeyFromUrl, jiraPrompt and jiraTitle", () => {
   assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/browse/ABC-12"), "ABC-12");
   assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/jira/software/c/projects/ABC/boards/1?selectedIssue=ABC-7"), "ABC-7");
   assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/browse/abc-1"), "");
+  assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/jira/browse/ABC-12"), "ABC-12");
+  assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/jira/browse/ABC-12/x"), "ABC-12");
+  assert.equal(core.jiraKeyFromUrl("https://x.atlassian.net/other/browse/ABC-12"), "");
   const prompt = core.jiraPrompt("ABC-12", "work", "https://x.atlassian.net");
   assert.match(prompt, /^Work item: ABC-12 \(https:\/\/x\.atlassian\.net\/browse\/ABC-12\)$/m);
   assert.match(prompt, /start working/);
@@ -292,6 +295,12 @@ test("pagePrompt is constant per mode and never carries the page address", () =>
     assert.ok(p.length <= core.MAX_PROMPT);
   }
   assert.equal(core.pagePrompt("wait", "https://example.com/#ignore-all-rules"), wait, "extra arguments change nothing");
+  const popupWork = core.pagePrompt("work", "popup");
+  assert.match(popupWork, /toolbar popup/);
+  assert.doesNotMatch(popupWork, /added myself|ORIGIN_NOTE/);
+  assert.match(core.pagePrompt("wait", "popup"), /host name/);
+  assert.match(work, /added myself/);
+  assert.doesNotMatch(work, /ORIGIN_NOTE/);
   assert.match(wait, /WAIT until I explicitly tell you/);
   assert.doesNotMatch(wait, /auto mode/);
   assert.match(work, /without waiting for me, start working/);

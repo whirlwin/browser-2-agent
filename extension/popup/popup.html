@@ -16,6 +16,14 @@
     <li><svg class="dot work" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#ffc107" stroke="#ffc107" stroke-width="0.6" stroke-linejoin="round"/></svg><b>Auto</b> opens a Claude Code tab in auto mode that starts working on it at once.</li>
   </ul>
   <p>Built in for Teams, Outlook, Gmail and Jira Cloud. Any other https site gets them only once you add it.</p>
+  <section class="page" aria-labelledby="page-heading">
+    <p id="page-heading" class="hint">Opens Claude Code about this page: the selected text, or the whole page.</p>
+    <div class="actions">
+      <button id="page-wait" class="spawn wait" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>Plan</button>
+      <button id="page-work" class="spawn work" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" stroke-width="0.6" stroke-linejoin="round"/></svg>Auto</button>
+    </div>
+    <p id="page-status" class="status" role="status" aria-live="polite"></p>
+  </section>
   <p><button id="add-site" type="button">Add your own site</button></p>
   <p id="status" class="status">Checking for chromefile&hellip;</p>
   <p class="links">

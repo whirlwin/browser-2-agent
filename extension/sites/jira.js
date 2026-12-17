@@ -1,5 +1,8 @@
-// Jira Cloud: a plan (⏸) and an auto (⏵⏵) button right after the status picker on a
-// work item (full page, or the board and backlog side panel and modal). One
+// Jira Cloud: a plan (⏸) and an auto (⏵⏵) button on a work item (full page,
+// or the board and backlog side panel and modal). The older issue view gets
+// them right after the status picker; the newer work item layout, whose
+// sidebar holds the status, gets them at the end of the sidebar's Watch and
+// More actions row. One
 // trusted click asks chromefile (through this extension's service worker) to
 // open a Claude Code session about THAT work item.
 //
@@ -29,7 +32,12 @@
 
   const STATUS = '[data-testid="issue.views.issue-base.foundation.status.status-field-wrapper"]';
   const KEY_ITEM = '[data-testid="issue.views.issue-base.foundation.breadcrumbs.current-issue.item"]';
-  const SUMMARY = 'h1[data-testid="issue.views.issue-base.foundation.summary.heading"]';
+  const SUMMARY = 'h1[data-testid="issue.views.issue-base.foundation.summary.heading"], h1[data-testid="work.item.summary.heading"]';
+  // The newer layout: the sidebar box holding status, watchers and the More
+  // actions (meatball) menu. Its status picker has no wrapper testid of its own.
+  const SIDEBAR = '[data-testid="status-category-actions-container.status-category-actions-container"]';
+  const WATCH = '[data-testid="issue.watchers.action-button.tooltip--container"]';
+  const MORE = '[data-testid="issue-meatball-menu.ui.dropdown-trigger.button"]';
   const LABELS = {
     wait: "Plan (⏸): open a Claude Code session about this work item (it waits for you)",
     work: "Auto (⏵⏵): have Claude Code start working on this work item",
@@ -58,6 +66,8 @@
 .browser-2-agent-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
 .browser-2-agent-jira[data-browser-2-agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
 .browser-2-agent-jira svg { display: block; pointer-events: none; }
+/* The newer layout's actions row is a flex row with its own gap. */
+.browser-2-agent-jira.browser-2-agent-jira-row { margin: 0; }
 `;
 
   // The nearest element matching `selector` in the closest ancestor of `node`
@@ -86,9 +96,27 @@
   // picker (another extension, or Jira itself), a next-sibling check adds a
   // new pair on every mutation.
   function slots() {
-    return [...document.querySelectorAll(STATUS)].map((status) => (
+    const found = [...document.querySelectorAll(STATUS)].map((status) => (
       { parent: status.parentElement, before: status.nextSibling, childrenOnly: true }
     ));
+    for (const sidebar of document.querySelectorAll(SIDEBAR)) {
+      const row = actionsRow(sidebar);
+      if (row) found.push({ parent: row, before: null, childrenOnly: true, className: "browser-2-agent-jira browser-2-agent-jira-row" });
+    }
+    return found;
+  }
+
+  // The innermost element holding both the Watch button and the More actions
+  // menu: the sidebar's actions row. null when either is missing, so a
+  // half-rendered sidebar is left alone until the next scan.
+  function actionsRow(sidebar) {
+    const watch = sidebar.querySelector(WATCH);
+    const more = sidebar.querySelector(MORE);
+    if (!watch || !more) return null;
+    for (let el = watch.parentElement; el && sidebar.contains(el); el = el.parentElement) {
+      if (el.contains(more)) return el;
+    }
+    return null;
   }
 
   function request(button, mode) {
