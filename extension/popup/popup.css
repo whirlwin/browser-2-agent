@@ -38,7 +38,6 @@ li { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
 .status { color: var(--muted); }
 .status.ok { color: var(--ok); }
 .status.missing { color: var(--missing); }
-.links { display: flex; gap: 14px; }
 a { color: var(--link); }
 button {
   font: inherit; padding: 4px 12px; border-radius: 6px; cursor: pointer;
