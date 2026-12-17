@@ -1,9 +1,8 @@
-// Shows whether chromefile answers, through the service worker's ping, links
-// to the options page for user-defined sites, and offers Plan and Auto for
-// the current tab: a fallback for pages where no in-page button shows.
+// Shows whether chromefile answers, through the service worker's ping, and
+// offers Plan and Auto for the current tab: a fallback for pages where no
+// in-page button shows. (The options page for user-defined sites exists but
+// is not linked anywhere until that feature is ready.)
 const status = document.getElementById("status");
-
-document.getElementById("add-site").addEventListener("click", () => chrome.runtime.openOptionsPage());
 
 chrome.runtime.sendMessage({ type: "browser2agent.ping" }).then(
   (reply) => show(reply?.ok === true),

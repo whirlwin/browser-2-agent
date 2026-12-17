@@ -20,8 +20,6 @@ the listing can be updated from the repo.
 ```
 Browser 2 Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
 
-You can add the buttons to other https sites in the options page. Chrome asks you for access to each one, and such sites get only the plan button unless you turn on auto for that site.
-
 The toolbar popup has plan and auto buttons too, for the tab you are on: a fallback on any https page when the in-page buttons do not show. They send the selected text, or the whole page.
 
 Plan (⏸) opens the session in Claude Code's plan mode: it shows you the item and then waits for you to say what to do.
