@@ -175,6 +175,7 @@ scripts/check.sh      # node --check on every JS file, manifest check, unit test
 npm install           # only needed for the icon renderer
 npm run icons         # render assets/*.svg to extension/icons/*.png and the promo tile
 scripts/package.sh    # dist/browser-2-agent-<version>.zip for the Web Store (needs jq and zip)
+scripts/publish.sh    # upload that zip to the Web Store and submit it for review (see the script's header for the one-time setup)
 ```
 
 `scripts/package.sh` drops the manifest's `key` field, which the Web Store
